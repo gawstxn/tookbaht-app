@@ -161,4 +161,8 @@
   - Open `/streak` and `/wishlist` and confirm both show not-found.
 - [ ] **Step 5: Commit** any sweep fixes as `chore: remove leftovers of cut features`, then push `claude/eager-curie-sbo2zg`.
 
-After merge: `npx supabase db push`. This applies both migrations and drops `wishes` in production.
+After merge, in this order:
+1. Wait until the Vercel production deploy is Ready.
+2. Run `npx supabase db push`. This applies both migrations and drops `wishes` in production.
+
+The app from before this PR reads `wishes` when it loads, so if the push runs first, the old app can't load. An installed PWA still open on the old version needs a relaunch after the push.
