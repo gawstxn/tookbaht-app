@@ -23,7 +23,6 @@ export const RELEASES: { version: string; items: { key: string; icon: IconName }
   { version: "1.40.0", items: [{ key: "payShare", icon: "qr" }] },
   { version: "1.38.0", items: [{ key: "payCycle", icon: "calendar" }] },
   { version: "1.37.0", items: [{ key: "cashflow", icon: "calendar" }] },
-  { version: "1.34.0", items: [{ key: "monthCard", icon: "share" }] },
   { version: "1.33.0", items: [{ key: "tripCurrency", icon: "globe" }] },
   { version: "1.32.0", items: [{ key: "leftover", icon: "target" }] },
   { version: "1.31.0", items: [{ key: "forecast", icon: "chart" }] },
