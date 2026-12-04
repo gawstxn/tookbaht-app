@@ -5,6 +5,7 @@ import type { IconName } from "@/components/ui/Icon"
  * entry with every user-visible release (copy in locales: whatsNew.<key>).
  */
 export const RELEASES: { version: string; items: { key: string; icon: IconName }[] }[] = [
+  { version: "2.1.0", items: [{ key: "swipeBack", icon: "back" }] },
   {
     version: "2.0.0",
     items: [
