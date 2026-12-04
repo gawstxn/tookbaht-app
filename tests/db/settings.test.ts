@@ -56,3 +56,22 @@ describe.sequential("merging settings", () => {
     expect((await settings(A)).lang).toBe("en")
   })
 })
+
+describe.sequential("home shortcuts", () => {
+  beforeAll(async () => {
+    t = await migratedDb()
+    await t.db.exec(`insert into auth.users (id, email) values ('${A}', 'a@x.com')`)
+  })
+  const save = (json: string) =>
+    t.as(A, `update public.profiles set settings = jsonb_set(settings, '{shortcuts}', '${json}') where id = '${A}'`)
+
+  it("keeps at most eight shortcuts", async () => {
+    await expect(save('["a","b","c","d","e","f","g","h","i"]')).rejects.toThrow(/shortcuts/)
+    await save('["a","b","c","d","e","f","g","h"]')
+    expect((await settings(A)).shortcuts).toHaveLength(8)
+  })
+
+  it("only takes a list", async () => {
+    await expect(save('"tx"')).rejects.toThrow(/shortcuts/)
+  })
+})
