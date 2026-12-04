@@ -44,12 +44,9 @@ export default function LoginPage() {
     <main className="flex min-h-dvh flex-col gap-6 px-6 pt-[calc(24px+env(safe-area-inset-top)+var(--standalone-top,0px))] pb-[calc(36px+env(safe-area-inset-bottom))]">
       <section className="flex grow flex-col justify-between gap-8 rounded-[28px] bg-hero px-6 py-7 text-on-hero shadow-hero">
         <div className="flex items-start justify-between">
-          <span
-            aria-hidden="true"
-            className="flex h-[52px] w-[52px] items-center justify-center rounded-2xl bg-accent font-mono text-[26px] font-semibold text-on-accent"
-          >
-            ฿
-          </span>
+          {/* Explicit size: iOS sizes an image box from the picture otherwise. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo.svg" alt="" width={52} height={52} className="h-[52px] w-[52px] shrink-0 rounded-2xl" />
           <button
             type="button"
             onClick={() => applyLang(currentLang() === "th" ? "en" : "th")}
@@ -95,7 +92,7 @@ export default function LoginPage() {
 
         <div className="flex flex-col gap-2">
           <h1 className="font-serif text-[34px] leading-[1.25] font-bold">
-            Tookbaht
+            Newfeat
             <br />
             <span className="text-accent-on-hero">{tr("login.tagline")}</span>
           </h1>

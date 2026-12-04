@@ -14,7 +14,7 @@ function PrivacyTh() {
     <>
       <section>
         <p>
-          Tookbaht (&quot;แอป&quot;) เป็นแอปบันทึกรายรับรายจ่ายส่วนตัว นโยบายนี้อธิบายว่าเราเก็บข้อมูลอะไร ใช้ทำอะไร
+          Newfeat (&quot;แอป&quot;) เป็นแอปบันทึกรายรับรายจ่ายส่วนตัว นโยบายนี้อธิบายว่าเราเก็บข้อมูลอะไร ใช้ทำอะไร
           เก็บไว้ที่ไหน และคุณมีสิทธิ์อะไรบ้างตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA)
         </p>
       </section>
@@ -198,7 +198,7 @@ function PrivacyEn() {
     <>
       <section>
         <p>
-          Tookbaht (&quot;the app&quot;) is a personal income and expense tracker. This policy explains what we collect,
+          Newfeat (&quot;the app&quot;) is a personal income and expense tracker. This policy explains what we collect,
           what we use it for, where it is stored, and your rights under Thailand&apos;s Personal Data Protection Act
           B.E. 2562 (PDPA).
         </p>

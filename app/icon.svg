@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <title>Newfeat Classic</title>
+  <rect width="120" height="120" rx="24" fill="#6940ED"/>
+  <g transform="translate(6 6) scale(.9)">
+    <path d="M18 85 C22 50 35 37 59 37 C83 37 97 54 101 85 C104 109 15 109 18 85Z" fill="#FFFFFF"/>
+    <g fill="#19182C">
+      <rect x="48" y="58" width="9" height="14" rx="4.5"/>
+      <rect x="70" y="58" width="9" height="14" rx="4.5"/>
+    </g>
+    <path d="M80 29 L82 18 M92 34 L100 24 M99 44 L110 39" fill="none" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round"/>
+  </g>
+</svg>

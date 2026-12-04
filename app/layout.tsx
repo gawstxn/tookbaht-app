@@ -25,21 +25,21 @@ export const metadata: Metadata = {
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
       : "http://localhost:3000",
   ),
-  title: "Tookbaht",
+  title: "Newfeat",
   description: DESCRIPTION,
-  applicationName: "Tookbaht",
+  applicationName: "Newfeat",
   // The card shown when the link is shared in LINE, Messenger, iMessage, …; its picture is app/opengraph-image.png.
   openGraph: {
     type: "website",
-    siteName: "Tookbaht",
-    title: "Tookbaht · ทุกบาทอยู่ในมือคุณ",
+    siteName: "Newfeat",
+    title: "Newfeat · ของที่ใช้บ่อย รวมไว้ในที่เดียว",
     description: "รายรับ รายจ่าย การโอน subscriptions และเป้าหมาย ครบในที่เดียว",
     url: "/",
     locale: "th_TH",
   },
   twitter: { card: "summary_large_image" },
   // startupImage: iOS launch screens (cream + logo) instead of a black screen while the app starts.
-  appleWebApp: { capable: true, title: "Tookbaht", statusBarStyle: "default", startupImage: splashScreens },
+  appleWebApp: { capable: true, title: "Newfeat", statusBarStyle: "default", startupImage: splashScreens },
   icons: { apple: "/icons/apple-touch-icon.png" },
 }
 

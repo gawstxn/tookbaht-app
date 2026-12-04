@@ -1,6 +1,6 @@
 # Security
 
-Tookbaht handles people's personal finances, so security reports are very welcome.
+Newfeat handles people's personal finances, so security reports are very welcome.
 
 ## Reporting a vulnerability
 

@@ -3,9 +3,9 @@
 // lib/offline.ts). Pages it doesn't have fall back to /offline.html.
 
 const VERSION = "v2"
-const STATIC_CACHE = `tookbaht-static-${VERSION}`
+const STATIC_CACHE = `newfeat-static-${VERSION}`
 // Screen HTML is the same for every user (data loads in the browser).
-const PAGE_CACHE = `tookbaht-pages-${VERSION}`
+const PAGE_CACHE = `newfeat-pages-${VERSION}`
 const OFFLINE_URL = "/offline.html"
 const PRECACHE = [OFFLINE_URL, "/icons/icon-192.png"]
 

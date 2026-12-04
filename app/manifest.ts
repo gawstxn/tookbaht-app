@@ -3,8 +3,8 @@ import type { MetadataRoute } from "next"
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "Tookbaht",
-    short_name: "Tookbaht",
+    name: "Newfeat",
+    short_name: "Newfeat",
     description:
       "บันทึกรายรับ รายจ่าย การโอน subscriptions และเป้าหมายการเงิน · Track income, expenses, subscriptions and money goals",
     lang: "th",

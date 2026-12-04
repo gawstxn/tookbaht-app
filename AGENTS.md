@@ -8,7 +8,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-# Tookbaht
+# Newfeat (formerly Tookbaht)
 
 Personal-finance PWA used on an iPhone as an installed app. Thai-first (English too). See README.md for features and setup.
 

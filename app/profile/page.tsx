@@ -105,7 +105,7 @@ export default function ProfilePage() {
     const csv = "﻿" + rows.map((r) => r.map(cell).join(",")).join("\n")
     download(
       new Blob([csv], { type: "text/csv;charset=utf-8" }),
-      `tookbaht-${new Date().toISOString().slice(0, 10)}.csv`,
+      `newfeat-${new Date().toISOString().slice(0, 10)}.csv`,
     )
   }
 
@@ -262,7 +262,7 @@ export default function ProfilePage() {
       </Group>
 
       <p className="text-center font-mono text-[11px] text-faint">
-        Tookbaht v{process.env.NEXT_PUBLIC_APP_VERSION} · {process.env.NEXT_PUBLIC_APP_COMMIT}
+        Newfeat v{process.env.NEXT_PUBLIC_APP_VERSION} · {process.env.NEXT_PUBLIC_APP_COMMIT}
       </p>
 
       <Sheet open={sheet === "logout"} onClose={() => setSheet("")} title={tr("profile.logoutTitle")}>

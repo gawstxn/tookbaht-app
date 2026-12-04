@@ -46,7 +46,7 @@ export const clip = (s: string, max: number) => (s.length > max ? `${s.slice(0, 
 
 /** A message of up to ten embeds. Mentions are off so nothing a user typed can ping the channel. */
 export const discordMessage = (embeds: DiscordEmbed[]) => ({
-  username: "Tookbaht",
+  username: "Newfeat",
   allowed_mentions: { parse: [] as string[] },
   embeds,
 })

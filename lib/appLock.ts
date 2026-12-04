@@ -123,8 +123,8 @@ export async function registerBiometric(): Promise<string> {
   const cred = (await navigator.credentials.create({
     publicKey: {
       challenge: randomBytes(32),
-      rp: { name: "Tookbaht", id: location.hostname },
-      user: { id: randomBytes(16), name: "tookbaht-lock", displayName: "Tookbaht" },
+      rp: { name: "Newfeat", id: location.hostname },
+      user: { id: randomBytes(16), name: "tookbaht-lock", displayName: "Newfeat" },
       pubKeyCredParams: [
         { type: "public-key", alg: -7 },
         { type: "public-key", alg: -257 },

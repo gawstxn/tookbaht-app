@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="docs/logo.png" alt="Tookbaht" width="112" height="112" />
+  <img src="public/logo.svg" alt="Newfeat" width="112" height="112" />
 </p>
 
-<h1 align="center">Tookbaht · ทุกบาท</h1>
+<h1 align="center">Newfeat</h1>
 
 <p align="center">
-  A personal finance app for your phone. Install it to the home screen and it works like a native app.<br />
-  Income, spending, transfers, subscriptions, installments, budgets and savings goals in one place, Thai-first with English.
+  The things I use most, in one app for your phone. Install it to the home screen and it works like a native app.<br />
+  Money comes first: income, spending, transfers, subscriptions, installments, budgets and savings goals, Thai-first with English. Formerly Tookbaht.
 </p>
 
 <p align="center">

@@ -88,7 +88,7 @@ const en: Messages = {
     sample: "Sample",
     sampleDue: "Bills in 9 days",
     sampleGoal: "Income goal",
-    tagline: "Every baht, in your hands",
+    tagline: "What you use most, in one place",
     lead: "Income, expenses, transfers, subscriptions and goals — all in one place",
     google: "Sign in with Google",
     signingIn: "Signing in…",
@@ -105,23 +105,23 @@ const en: Messages = {
     error: "Sign-in failed — is local Supabase running?",
   },
   install: {
-    button: "Add Tookbaht to Home Screen",
+    button: "Add Newfeat to Home Screen",
     title: "Add to Home Screen",
     lead: "Opened from the home screen it works like an app, and you can turn on bill reminders.",
     ios: {
       step1: "In Safari, tap <b>Share</b> (inside the <b>⋯</b> menu on newer iOS)",
       step2: "Choose <b>Add to Home Screen</b>",
-      step3: "Tap <b>Add</b>, then open Tookbaht from its icon",
+      step3: "Tap <b>Add</b>, then open Newfeat from its icon",
     },
     android: {
       step1: "Tap the <b>⋮</b> menu at the top right of Chrome (<b>≡</b> at the bottom in Samsung Internet)",
       step2: "Choose <b>Install app</b> or <b>Add to Home screen</b>",
-      step3: "Tap <b>Install</b>, then open Tookbaht from its icon",
+      step3: "Tap <b>Install</b>, then open Newfeat from its icon",
     },
     inApp: {
       step1: "Tap the <b>⋮</b> or <b>⋯</b> menu of the app this link opened in",
       step2: "Choose <b>Open in browser</b> (Chrome or Safari)",
-      step3: "In the browser, tap <b>Add Tookbaht to Home Screen</b> again",
+      step3: "In the browser, tap <b>Add Newfeat to Home Screen</b> again",
     },
     inAppTitle: "Open in your browser first",
     inAppLead:
@@ -434,7 +434,7 @@ const en: Messages = {
     onPin: "PIN",
     onBiometric: "Face ID + PIN",
     settings: "App lock",
-    title: "Unlock Tookbaht",
+    title: "Unlock Newfeat",
     enterPin: "Enter PIN",
     wrongPin: "Wrong PIN",
     setPin: "Set a PIN",
@@ -685,7 +685,7 @@ const en: Messages = {
   },
   onboarding: {
     welcome: "Welcome",
-    title: "Set up Tookbaht",
+    title: "Set up Newfeat",
     legacyFound: "Found data on this device",
     legacyLead: "Import it to your account to use it on every device. The local copy is kept as a backup.",
     importFailed: "Import failed. Please try again.",
@@ -713,7 +713,7 @@ const en: Messages = {
     next: "Next",
     notifyTitle: "Install the app and turn on reminders",
     notifyLead:
-      "Add Tookbaht to your home screen to open it in one tap, then turn on notifications to hear before charges, payment due dates and when a budget runs low.",
+      "Add Newfeat to your home screen to open it in one tap, then turn on notifications to hear before charges, payment due dates and when a budget runs low.",
   },
   profile: {
     title: "Profile",
@@ -773,8 +773,8 @@ const en: Messages = {
     restoring: "Restoring…",
     restored: "Data restored",
     restoreFailed: "Restore failed — your data is unchanged",
-    fileJson: "This isn't a Tookbaht backup file",
-    fileFormat: "This isn't a Tookbaht backup file",
+    fileJson: "This isn't a Newfeat backup file",
+    fileFormat: "This isn't a Newfeat backup file",
     fileNewer: "This file is from a newer version of the app — refresh the app and try again",
     fileDamaged: "The backup file is damaged and can't be restored",
   },
@@ -1211,7 +1211,7 @@ const en: Messages = {
     },
     installRow: {
       title: "Add to home screen from Profile",
-      body: "Still using the app in a browser? Profile now has a button to add Tookbaht to your home screen, with no need to sign out first.",
+      body: "Still using the app in a browser? Profile now has a button to add Newfeat to your home screen, with no need to sign out first.",
     },
     trials: {
       title: "Free trials",
