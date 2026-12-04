@@ -107,10 +107,22 @@ export function PushHeader({
 }
 
 /** Header for tab screens: serif title with a subtitle/month switcher, actions on the right. */
-export function TabHeader({ title, subtitle, actions }: { title: string; subtitle?: ReactNode; actions?: ReactNode }) {
+export function TabHeader({
+  title,
+  subtitle,
+  eyebrow,
+  actions,
+}: {
+  title: string
+  subtitle?: ReactNode
+  /** A small line above the title (Home's date). */
+  eyebrow?: string
+  actions?: ReactNode
+}) {
   return (
     <header className="flex min-h-12 items-center justify-between">
       <div className="flex flex-col">
+        {eyebrow ? <span className="text-[13px] text-muted">{eyebrow}</span> : null}
         <h1 className="font-serif text-[26px] leading-tight font-bold">{title}</h1>
         {subtitle ? <div className="text-[13px] text-muted">{subtitle}</div> : null}
       </div>
