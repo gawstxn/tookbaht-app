@@ -49,7 +49,7 @@ const en: Messages = {
     daysAgo_other: "{{count}} days ago",
   },
   lang: { title: "Language", th: "ไทย", en: "English" },
-  theme: { title: "Theme", light: "Light", dark: "Dark", system: "System" },
+  theme: { title: "Theme", light: "Light", dark: "Dark", system: "System", saved: "Theme: {{theme}}" },
   tabBar: { title: "Tab bar", floating: "Floating", classic: "Classic", saved: "Tab bar: {{style}}" },
   nav: {
     home: "Home",
@@ -707,7 +707,6 @@ const en: Messages = {
       "Add Newfeat to your home screen to open it in one tap, then turn on notifications to hear before charges, payment due dates and when a budget runs low.",
   },
   profile: {
-    title: "Profile",
     editTitle: "Edit profile",
     name: "Display name",
     namePlaceholder: "Your name",
@@ -989,8 +988,6 @@ const en: Messages = {
   },
   cats: {
     title: "My categories",
-    count_one: "{{count}} category",
-    count_other: "{{count}} categories",
     empty: "No categories of your own yet",
     hint: "Your categories come after the built-in ones on the add screen and in filters (per-category budgets are for built-in ones).",
     add: "Add category",
@@ -1339,6 +1336,14 @@ const en: Messages = {
     saved: "Shortcuts saved",
     resetDone: "Shortcuts reset",
     full: "All {{max}} picked; remove one first",
+  },
+  me: { look: "Appearance", app: "Account and app" },
+  accent: {
+    title: "Accent colour",
+    purple: "Purple (default)",
+    lime: "The original green",
+    note: "The home-screen icon doesn't change with this colour",
+    saved: "Accent colour set to {{accent}}",
   },
   calendar: {
     title: "Calendar",

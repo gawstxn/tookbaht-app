@@ -13,13 +13,17 @@ export function ChoiceSheet<T extends string>({
   options,
   value,
   onPick,
+  note,
 }: {
   open: boolean
   onClose: () => void
   title: string
-  options: { value: T; label: string }[]
+  /** `swatch`: a CSS colour drawn as a circle before the label (the accent picker). */
+  options: { value: T; label: string; swatch?: string }[]
   value: T
   onPick: (v: T) => void
+  /** A line under the list. */
+  note?: string
 }) {
   return (
     <Sheet open={open} onClose={onClose} title={title}>
@@ -38,12 +42,20 @@ export function ChoiceSheet<T extends string>({
               onClick={() => onPick(o.value)}
               className="flex min-h-[52px] w-full items-center gap-3 text-left"
             >
+              {o.swatch ? (
+                <span
+                  aria-hidden="true"
+                  className="h-[22px] w-[22px] shrink-0 rounded-full border border-line"
+                  style={{ background: o.swatch }}
+                />
+              ) : null}
               <span className="grow text-[15px]">{o.label}</span>
               {o.value === value ? <Icon name="check" size={18} strokeWidth={2.4} className="text-income" /> : null}
             </button>
           ))}
         </div>
       </ListCard>
+      {note ? <p className="text-xs text-muted">{note}</p> : null}
     </Sheet>
   )
 }

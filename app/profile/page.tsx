@@ -1,26 +1,28 @@
 "use client"
 
+import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { useMemo, useRef, useState } from "react"
+import { useRef, useState } from "react"
 import { TabScreen } from "@/components/app"
 import { Icon } from "@/components/ui/Icon"
 import { canEditPromptPay, endPromptPayEdit, startReauth } from "@/lib/reauth"
 import { useTranslation } from "react-i18next"
-import { ListCard, PrimaryButton, SecondaryButton, Sheet, TabHeader } from "@/components/ui/primitives"
+import { ListCard, PrimaryButton, SecondaryButton, Sheet, SwitchRow, TabHeader } from "@/components/ui/primitives"
 import { FeedbackSheet } from "@/components/FeedbackSheet"
 import { InstallPrompt } from "@/components/InstallPrompt"
 import { PromptPayForm } from "@/components/PromptPayForm"
 import { Avatar, ProfileSheet } from "@/components/ProfileSheet"
-import { useCashFlow } from "@/components/cashflow"
-import { firstShortfall } from "@/lib/cashflow"
-import { Group, NavRow } from "@/components/settingsUi"
+import { LockSettings } from "@/components/LockSettings"
+import { PushToggle } from "@/components/PushToggle"
+import { ChoiceSheet, Group, NavRow } from "@/components/settingsUi"
+import { accentPref, setAccentPref, type Accent } from "@/lib/accent"
+import { readLock } from "@/lib/appLock"
 import { BackupError, backupFileName, makeBackup, parseBackup, type BackupData } from "@/lib/backup"
 import { TYPE_META, categoryLabel } from "@/lib/constants"
-import { shortDate } from "@/lib/format"
-import { debtsByPerson } from "@/lib/ious"
 import { maskPromptPayId } from "@/lib/promptpay"
 import { replaceAllData } from "@/lib/legacyImport"
 import { useStore } from "@/lib/store"
+import { setThemePref, themePref, type ThemePref } from "@/lib/theme"
 
 export default function ProfilePage() {
   const router = useRouter()
@@ -33,15 +35,11 @@ export default function ProfilePage() {
   const savingsGoals = useStore((s) => s.savingsGoals)
   const goals = useStore((s) => s.goals)
   const settings = useStore((s) => s.settings)
-  const usdRate = useStore((s) => s.usdRate)
   const pending = useStore((s) => s.pending)
   const signOut = useStore((s) => s.signOut)
   const load = useStore((s) => s.load)
   const notify = useStore((s) => s.notify)
-  const owedCount = useMemo(() => debtsByPerson(ious).length, [ious])
-  const cashFlows = useCashFlow()
-  const cashShort = useMemo(() => firstShortfall(cashFlows), [cashFlows])
-  const myCategories = (settings.customCategories ?? []).filter((c) => !c.hidden).length
+  const setSettings = useStore((s) => s.setSettings)
   const { t: tr } = useTranslation()
   const [sheet, setSheet] = useState<
     | ""
@@ -49,7 +47,10 @@ export default function ProfilePage() {
     | "logout"
     | "delete"
     | "restore"
-    | "currency"
+    | "theme"
+    | "accent"
+    | "lock"
+    | "notifications"
     | "feedback"
     | "data"
     | "account"
@@ -63,6 +64,19 @@ export default function ProfilePage() {
   const fileInput = useRef<HTMLInputElement>(null)
   const [busy, setBusy] = useState(false)
   const [confirmed, setConfirmed] = useState(false)
+  // Per-device settings.
+  const [theme, setTheme] = useState<ThemePref>(themePref)
+  const [accent, setAccent] = useState<Accent>(accentPref)
+  const [lock, setLock] = useState(readLock)
+  const themeOptions: { value: ThemePref; label: string }[] = [
+    { value: "light", label: tr("theme.light") },
+    { value: "dark", label: tr("theme.dark") },
+    { value: "system", label: tr("theme.system") },
+  ]
+  const accentOptions: { value: Accent; label: string; swatch: string }[] = [
+    { value: "purple", label: tr("accent.purple"), swatch: "var(--color-swatch-purple)" },
+    { value: "lime", label: tr("accent.lime"), swatch: "var(--color-swatch-lime)" },
+  ]
 
   const exportCsv = () => {
     const name = (id?: string) => accounts.find((a) => a.id === id)?.name ?? ""
@@ -156,7 +170,7 @@ export default function ProfilePage() {
 
   return (
     <TabScreen>
-      <TabHeader title={tr("profile.title")} />
+      <TabHeader title={tr("nav.me")} />
 
       <section className="flex flex-col gap-4 rounded-[28px] bg-hero p-[22px] text-on-hero shadow-hero">
         <button
@@ -181,44 +195,35 @@ export default function ProfilePage() {
 
       <InstallPrompt variant="row" />
 
-      <Group title={tr("profile.finance")}>
+      <Group title={tr("me.look")}>
         <NavRow
-          label={tr("profile.myAccounts")}
-          value={tr("common.accounts", { count: accounts.length })}
-          onClick={() => router.push("/accounts")}
+          label={tr("theme.title")}
+          value={themeOptions.find((o) => o.value === theme)?.label}
+          onClick={() => setSheet("theme")}
         />
         <NavRow
-          label={tr("cashflow.open")}
-          value={cashShort ? tr("cashflow.rowShort", { date: shortDate(cashShort.event.date, false) }) : undefined}
-          onClick={() => router.push("/cashflow")}
+          label={tr("accent.title")}
+          value={accentOptions.find((o) => o.value === accent)?.label}
+          onClick={() => setSheet("accent")}
         />
+      </Group>
+
+      <Group title={tr("me.app")}>
+        <NavRow label={tr("settings.title")} onClick={() => router.push("/settings")} />
         <NavRow
-          label={tr("cats.title")}
-          value={myCategories ? tr("cats.count", { count: myCategories }) : undefined}
-          onClick={() => router.push("/categories")}
+          label={tr("lock.row")}
+          value={!lock ? tr("lock.off") : lock.credentialId ? tr("lock.onBiometric") : tr("lock.onPin")}
+          onClick={() => setSheet("lock")}
         />
+        <NavRow label={tr("profile.notifications")} onClick={() => setSheet("notifications")} />
         <NavRow
           label={tr("promptpay.row")}
           value={settings.promptPayId ? maskPromptPayId(settings.promptPayId) : tr("promptpay.notSet")}
           // Setting it the first time is free; changing or removing it asks Google first.
           onClick={() => setSheet(settings.promptPayId && !canEditPromptPay() ? "promptpayLocked" : "promptpay")}
         />
-        <NavRow
-          label={tr("profile.currency")}
-          value={tr("profile.currencyValue")}
-          onClick={() => setSheet("currency")}
-        />
-        <NavRow
-          label={tr("ious.title")}
-          value={owedCount ? tr("ious.people", { count: owedCount }) : undefined}
-          onClick={() => router.push("/ious")}
-        />
-        <NavRow
-          label={tr("savings.title")}
-          value={savingsGoals.length ? String(savingsGoals.length) : undefined}
-          onClick={() => router.push("/goals")}
-        />
         <NavRow label={tr("profile.myData")} value={tr("profile.myDataValue")} onClick={() => setSheet("data")} />
+        <NavRow label={tr("feedback.row")} onClick={() => setSheet("feedback")} />
       </Group>
       <input
         ref={fileInput}
@@ -231,10 +236,6 @@ export default function ProfilePage() {
         }}
       />
 
-      <ListCard>
-        <NavRow label={tr("settings.title")} onClick={() => router.push("/settings")} />
-      </ListCard>
-
       {user?.role === "admin" ? (
         <Group title={tr("admin.title")}>
           <NavRow label={tr("admin.users")} onClick={() => router.push("/admin/users")} />
@@ -242,12 +243,6 @@ export default function ProfilePage() {
           <NavRow label={tr("admin.healthTitle")} onClick={() => router.push("/admin/health")} />
         </Group>
       ) : null}
-
-      <Group title={tr("profile.about")}>
-        <NavRow label={tr("login.terms")} onClick={() => router.push("/terms")} />
-        <NavRow label={tr("login.privacy")} onClick={() => router.push("/privacy")} />
-        <NavRow label={tr("feedback.row")} onClick={() => setSheet("feedback")} />
-      </Group>
 
       <Group title={tr("profile.account")}>
         <NavRow label={tr("profile.manageAccount")} onClick={() => setSheet("account")} />
@@ -261,9 +256,73 @@ export default function ProfilePage() {
         </button>
       </Group>
 
-      <p className="text-center font-mono text-[11px] text-faint">
-        Newfeat v{process.env.NEXT_PUBLIC_APP_VERSION} · {process.env.NEXT_PUBLIC_APP_COMMIT}
-      </p>
+      <footer className="flex flex-col items-center gap-1 text-[11px] text-faint">
+        <p className="font-mono">
+          Newfeat v{process.env.NEXT_PUBLIC_APP_VERSION} · {process.env.NEXT_PUBLIC_APP_COMMIT}
+        </p>
+        <p className="flex gap-3">
+          <Link href="/terms" className="py-2 underline-offset-2">
+            {tr("login.terms")}
+          </Link>
+          <Link href="/privacy" className="py-2 underline-offset-2">
+            {tr("login.privacy")}
+          </Link>
+        </p>
+      </footer>
+
+      <ChoiceSheet
+        open={sheet === "theme"}
+        onClose={() => setSheet("")}
+        title={tr("theme.title")}
+        options={themeOptions}
+        value={theme}
+        onPick={(v) => {
+          setSheet("")
+          if (v === theme) return
+          setTheme(v)
+          setThemePref(v)
+          notify(tr("theme.saved", { theme: themeOptions.find((o) => o.value === v)?.label }))
+        }}
+      />
+      <ChoiceSheet
+        open={sheet === "accent"}
+        onClose={() => setSheet("")}
+        title={tr("accent.title")}
+        options={accentOptions}
+        value={accent}
+        note={tr("accent.note")}
+        onPick={(v) => {
+          setSheet("")
+          if (v === accent) return
+          setAccent(v)
+          setAccentPref(v)
+          notify(tr("accent.saved", { accent: accentOptions.find((o) => o.value === v)?.label }))
+        }}
+      />
+      <LockSettings open={sheet === "lock"} onClose={() => setSheet("")} onChange={setLock} />
+      <Sheet open={sheet === "notifications"} onClose={() => setSheet("")} title={tr("profile.notifications")}>
+        <ListCard>
+          <PushToggle />
+          <SwitchRow
+            label={tr("summary.label")}
+            hint={tr("summary.hint")}
+            checked={settings.monthlySummary !== false}
+            onChange={(on) => {
+              setSettings({ monthlySummary: on })
+              notify(on ? tr("summary.on") : tr("summary.off"))
+            }}
+          />
+          <SwitchRow
+            label={tr("reminder.label")}
+            hint={tr("reminder.hint")}
+            checked={settings.dailyReminder === true}
+            onChange={(on) => {
+              setSettings({ dailyReminder: on })
+              notify(on ? tr("reminder.on") : tr("reminder.off"))
+            }}
+          />
+        </ListCard>
+      </Sheet>
 
       <Sheet open={sheet === "logout"} onClose={() => setSheet("")} title={tr("profile.logoutTitle")}>
         <p className="text-sm text-muted">{tr("profile.logoutLead")}</p>
@@ -321,27 +380,6 @@ export default function ProfilePage() {
           {tr("reauth.google")}
         </PrimaryButton>
         <SecondaryButton onClick={() => setSheet("")}>{tr("common.cancel")}</SecondaryButton>
-      </Sheet>
-      <Sheet open={sheet === "currency"} onClose={() => setSheet("")} title={tr("profile.currency")}>
-        <p className="text-sm text-muted">{tr("profile.currencyLead")}</p>
-        <ListCard>
-          <div className="flex min-h-[52px] items-center justify-between gap-3">
-            <span className="text-[15px]">{tr("profile.currencyMain")}</span>
-            <span className="text-[13px] font-semibold">{tr("profile.currencyValue")}</span>
-          </div>
-          <div className="flex min-h-[52px] items-center justify-between gap-3">
-            <span className="flex flex-col">
-              <span className="text-[15px]">{tr("profile.usdRate")}</span>
-              {usdRate ? (
-                <span className="text-xs text-muted">
-                  {tr("profile.usdRateAsOf", { date: shortDate(usdRate.date) })}
-                </span>
-              ) : null}
-            </span>
-            <span className="font-mono text-[13px] font-semibold">{usdRate ? `฿${usdRate.rate.toFixed(2)}` : "—"}</span>
-          </div>
-        </ListCard>
-        <PrimaryButton onClick={() => setSheet("")}>{tr("common.gotIt")}</PrimaryButton>
       </Sheet>
 
       <Sheet open={sheet === "data"} onClose={() => setSheet("")} title={tr("profile.myData")}>
