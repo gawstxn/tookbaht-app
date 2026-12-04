@@ -169,8 +169,6 @@ export interface Settings {
   promptPayId?: string
   /** Monthly-bill suggestions the user said aren't bills (lib/habits.ts keys). */
   dismissedRecurring?: string[]
-  /** Currency each trip (tag) is logged in abroad, e.g. { "เที่ยวญี่ปุ่น": "JPY" }. */
-  tripCurrencies?: Record<string, import("./currencies").FxCurrency>
   /** Day of the month the user's month starts (payday), 1–31; 1 or unset is the calendar month (lib/period.ts). */
   cycleStartDay?: number
   /** Yearly renewals the user said they still use (lib/renewals.ts ids), so the review card stays away. */

@@ -1,13 +1,12 @@
 "use client"
 
 import { useRouter, useSearchParams } from "next/navigation"
-import { Fragment, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react"
+import { Fragment, Suspense, useMemo, useRef, useState, type ReactNode } from "react"
 import { AddChipsSheet } from "@/components/AddChipsSheet"
 import { PushScreen } from "@/components/app"
 import { CategoryEditSheet, type CategoryDraft } from "@/components/CategoryEditSheet"
 import { ChatEntry } from "@/components/ChatEntry"
 import { ConfirmSheet } from "@/components/ConfirmSheet"
-import { CurrencySheet } from "@/components/CurrencySheet"
 import { SlipBatchSheet } from "@/components/SlipBatchSheet"
 import { SlipReader } from "@/components/SlipReader"
 import { TagField } from "@/components/TagField"
@@ -23,9 +22,7 @@ import { addDays, baht2, shortDate, todayISO } from "@/lib/format"
 import { entryDefaults, recentDuplicate } from "@/lib/quick"
 import { accountBalance } from "@/lib/selectors"
 import { useTranslation } from "react-i18next"
-import { currencySymbol, formatForeign, formatRate, fxToBaht, type FxCurrency } from "@/lib/currencies"
-import type { UsdRate } from "@/lib/fx"
-import { fetchRate } from "@/lib/fxRates"
+import { formatForeign, formatRate } from "@/lib/currencies"
 import { useGoBack } from "@/lib/nav"
 import { useStore } from "@/lib/store"
 import { isDefaultTitle, txTitle } from "@/lib/txTitle"
@@ -87,11 +84,7 @@ function AddForm() {
   const [note, setNote] = useState(editing?.note ?? "")
   const [tag, setTag] = useState(editing?.tag ?? "")
   const [taxType, setTaxType] = useState<TaxType | undefined>(editing?.taxType)
-  // Logging abroad: the amount is typed in the trip's currency and saved in baht at the day's rate.
-  const tripCurrencies = useStore((s) => s.settings.tripCurrencies)
-  const [cur, setCur] = useState<FxCurrency | "">("")
-  const [rate, setRate] = useState<{ key: string; value: UsdRate | null } | null>(null)
-  const [sheet, setSheet] = useState<"" | "acc" | "from" | "to" | "date" | "cur" | "cat" | "chips">("")
+  const [sheet, setSheet] = useState<"" | "acc" | "from" | "to" | "date" | "cat" | "chips">("")
   // After saving, go straight on to splitting the bill with friends.
   const [split, setSplit] = useState(false)
   const [slips, setSlips] = useState<SlipFields[] | null>(null)
@@ -122,29 +115,7 @@ function AddForm() {
   const value = evaluate(amount)
   const summing = hasOperator(amount)
   const accountOf = (id: string) => accounts.find((a) => a.id === id)
-  const foreign = !editing && type !== "move" ? cur : ""
-  const rateKey = foreign ? `${foreign}:${date}` : ""
-  useEffect(() => {
-    if (!rateKey) return
-    const [c, d] = rateKey.split(":")
-    let live = true
-    void fetchRate(c as FxCurrency, d).then((r) => {
-      if (live) setRate({ key: rateKey, value: r })
-    })
-    return () => {
-      live = false
-    }
-  }, [rateKey])
-  // undefined while loading, null when there's no rate (offline).
-  const dayRate = rate?.key === rateKey ? rate.value : undefined
-  const feePct = accountOf(acc)?.fxFeePct ?? 0
-  const bahtValue = foreign ? (dayRate ? fxToBaht(value, dayRate.rate, feePct) : 0) : value
-  const canSave = value > 0 && (type !== "move" || (from && to && from !== to)) && (!foreign || !!dayRate)
-  const pickTag = (next: string) => {
-    setTag(next)
-    const c = tripCurrencies?.[next]
-    if (!editing && c) setCur(c)
-  }
+  const canSave = value > 0 && (type !== "move" || (from && to && from !== to))
 
   const changeType = (next: TxType) => {
     setType(next)
@@ -181,7 +152,6 @@ function AddForm() {
     // Keep a title the user or a subscription set (e.g. "Claude Pro") unless a note replaces it.
     const kept = editing && editing.type === type && !isDefaultTitle(editing, accounts) ? editing.title : ""
     const title = note.trim() || kept || fallback
-    const fx = foreign && dayRate ? { origAmount: value, origCurrency: foreign, fxRate: dayRate.rate } : {}
     const fields =
       type === "move"
         ? {
@@ -198,7 +168,7 @@ function AddForm() {
           }
         : {
             type,
-            amount: bahtValue,
+            amount: value,
             date,
             title,
             note: note.trim() || undefined,
@@ -208,7 +178,6 @@ function AddForm() {
             toId: undefined,
             tag: tag || undefined,
             taxType: type === "out" ? taxType : undefined,
-            ...fx,
           }
     if (!editing && !confirmedDuplicate) {
       const now = clock()
@@ -221,10 +190,6 @@ function AddForm() {
       goBack()
     } else {
       const id = addTransaction(fields)
-      // The first entry of a trip in another currency sets the trip's currency.
-      const trip = tag.trim()
-      if (trip && foreign && tripCurrencies?.[trip] !== foreign)
-        setSettings({ tripCurrencies: { ...tripCurrencies, [trip]: foreign } })
       if (split && type === "out") router.replace(`/ious/split?tx=${id}`)
       else router.push("/")
     }
@@ -239,22 +204,7 @@ function AddForm() {
 
   // The optional buttons under the note, in the user's order (hidden ones are left out unless they hold a value).
   const chipEls: Record<AddChip, ReactNode> = {
-    tag: <TagField value={tag} onChange={pickTag} />,
-    currency:
-      !editing && type !== "move" ? (
-        <button
-          type="button"
-          aria-haspopup="dialog"
-          onClick={() => setSheet("cur")}
-          className={cx(
-            "flex min-h-9 items-center gap-1.5 self-start rounded-full px-3 text-[13px] font-medium",
-            cur ? "bg-ink text-on-ink" : "border border-line bg-card text-muted",
-          )}
-        >
-          <Icon name="globe" size={14} strokeWidth={2.2} />
-          {cur || t("fxEntry.chip")}
-        </button>
-      ) : null,
+    tag: <TagField value={tag} onChange={setTag} />,
     tax: type === "out" ? <TaxField value={taxType} onChange={setTaxType} /> : null,
     split:
       !editing && type === "out" ? (
@@ -270,11 +220,7 @@ function AddForm() {
         <SlipReader
           onRead={(f) => {
             // Fill what the slip shows; everything stays editable before saving.
-            // Slips are in baht.
-            if (f.amount) {
-              setAmount(String(f.amount))
-              setCur("")
-            }
+            if (f.amount) setAmount(String(f.amount))
             if (f.date) setDate(f.date)
             const label = f.memo || f.receiver
             if (label && !note.trim()) setNote(label)
@@ -291,7 +237,6 @@ function AddForm() {
   }
   const keep: AddChip[] = [
     ...(tag ? (["tag"] as const) : []),
-    ...(cur ? (["currency"] as const) : []),
     ...(taxType ? (["tax"] as const) : []),
   ]
   const shownChips = visibleChips(
@@ -378,31 +323,9 @@ function AddForm() {
           style={{ color: meta.color }}
         >
           {value < 0 ? "−" : meta.sign}
-          {foreign ? currencySymbol(foreign).trim() : "฿"}
+          ฿
           {amountText.replace("-", "")}
         </span>
-        {foreign ? (
-          <span className="text-center text-xs leading-relaxed text-muted">
-            {dayRate ? (
-              <>
-                <span className="font-mono font-semibold text-ink">
-                  {t("fxEntry.converted", { amount: baht2(bahtValue) })}
-                </span>
-                <br />
-                {t("fxEntry.rate", {
-                  currency: foreign,
-                  rate: formatRate(dayRate.rate),
-                  date: shortDate(dayRate.date),
-                })}
-                {feePct ? ` · ${t("fxEntry.fee", { pct: feePct })}` : ""}
-              </>
-            ) : dayRate === null ? (
-              <span className="text-danger">{t("fxEntry.noRate")}</span>
-            ) : (
-              t("fxEntry.loading")
-            )}
-          </span>
-        ) : null}
       </output>
       {editing?.origAmount && editing.fxRate ? (
         <p className="-mt-2 text-center text-xs leading-relaxed text-muted">
@@ -558,13 +481,6 @@ function AddForm() {
           { label: t("common.today"), value: today },
           { label: t("common.yesterday"), value: addDays(today, -1) },
         ]}
-      />
-      <CurrencySheet
-        open={sheet === "cur"}
-        onClose={() => setSheet("")}
-        title={t("fxEntry.pickTitle")}
-        value={cur}
-        onPick={setCur}
       />
       <AddChipsSheet open={sheet === "chips"} onClose={() => setSheet("")} />
       <CategorySheet
