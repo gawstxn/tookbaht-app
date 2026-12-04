@@ -162,6 +162,7 @@
 - [ ] **Step 5: Commit** any sweep fixes as `chore: remove leftovers of cut features`, then push `claude/eager-curie-sbo2zg`.
 
 After merge, in this order:
+
 1. Wait until the Vercel production deploy is Ready.
 2. Run `npx supabase db push`. This applies both migrations and drops `wishes` in production.
 
