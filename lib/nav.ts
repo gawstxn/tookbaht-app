@@ -1,6 +1,7 @@
 "use client"
 
 import { useRouter } from "next/navigation"
+import { useEffect, useRef } from "react"
 
 /*
  * Going back through history (router.back) isn't a React transition, so the
@@ -9,7 +10,7 @@ import { useRouter } from "next/navigation"
  * commit (PageTransition calls notifyPathCommitted) before the slide starts.
  */
 
-let manualBack = false
+let manualBack: "pop" | "swipe" | null = null
 const recent: string[] = []
 
 /** Remember visited screens (PageTransition calls this), for problem reports. */
@@ -30,30 +31,70 @@ export function notifyPathCommitted() {
   committed = null
 }
 
-/** True while goBack's own transition is running (PageTransition marks it as a pop). */
-export function isManualBack() {
+/** Which of goBack's own transitions is running ("swipe" after an edge swipe); PageTransition styles it. */
+export function manualBackKind() {
   return manualBack
 }
 
-/** Back one step with the slide-back animation; `fallback` when there is no history (opened from a link). */
+type Back = { go: (swipe?: HTMLElement) => void }
+let current: Back | null = null
+
+/** The back action of the screen on show, if it has a back button (for the edge swipe). */
+export function currentBack(): Back | null {
+  return current
+}
+
+/**
+ * Back one step with the slide-back animation; `fallback` when there is no history (opened from a link).
+ * A screen that calls this also goes back with an edge swipe (useSwipeBack in AppShell).
+ */
 export function useGoBack(fallback: string) {
   const router = useRouter()
-  return () => {
-    const go = () => (window.history.length > 1 ? router.back() : router.replace(fallback))
-    if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return go()
-    manualBack = true
+  const go = (swiped?: HTMLElement) => {
+    const nav = () => (window.history.length > 1 ? router.back() : router.replace(fallback))
+    // The swipe dragged this element; put it back once the previous screen is in place.
+    const reset = () => {
+      if (!swiped) return
+      swiped.style.transform = ""
+      swiped.style.transition = ""
+      swiped.style.viewTransitionName = ""
+    }
+    if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      committed = reset
+      setTimeout(reset, 800)
+      return nav()
+    }
+    manualBack = swiped ? "swipe" : "pop"
+    // Snapshot the dragged page on its own, where the finger left it, so it can carry on off-screen.
+    if (swiped) swiped.style.viewTransitionName = "swipe-page"
     const vt = document.startViewTransition(
       () =>
         new Promise<void>((resolve) => {
-          const done = () => resolve()
+          const done = () => {
+            reset()
+            resolve()
+          }
           committed = done
           // Never hold the page frozen if the route somehow doesn't change.
           setTimeout(done, 800)
-          go()
+          nav()
         }),
     )
     void vt.finished.finally(() => {
-      manualBack = false
+      manualBack = null
     })
   }
+  // Read through a ref, so the registered action always has this render's router and fallback.
+  const latest = useRef(go)
+  useEffect(() => {
+    latest.current = go
+  })
+  useEffect(() => {
+    const back: Back = { go: (swiped) => latest.current(swiped) }
+    current = back
+    return () => {
+      if (current === back) current = null
+    }
+  }, [])
+  return () => go()
 }

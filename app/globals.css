@@ -407,6 +407,28 @@ body,
 :root[data-nav="pop"]::view-transition-new(root) {
   animation: 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both vt-from-left;
 }
+/* Edge swipe back (useSwipeBack in AppShell): the dragged page is its own
+   snapshot ("swipe-page") that carries on off to the right from where the
+   finger let go, over the previous screen sliding into place. */
+:root[data-nav="swipe"]::view-transition-group(root) {
+  animation: none;
+}
+:root[data-nav="swipe"]::view-transition-old(root) {
+  animation: none;
+  opacity: 0;
+}
+:root[data-nav="swipe"]::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both vt-from-left;
+}
+::view-transition-group(swipe-page) {
+  z-index: 1;
+  animation: none;
+}
+::view-transition-old(swipe-page) {
+  mix-blend-mode: normal;
+  animation: 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both vt-to-right;
+}
 @keyframes vt-under-left {
   to {
     transform: translateX(-25%);
