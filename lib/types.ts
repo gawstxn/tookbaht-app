@@ -98,20 +98,6 @@ export interface Subscription {
   variable?: boolean
 }
 
-/** Something the user wants, parked until `decideOn` before buying. */
-export interface Wish {
-  id: string
-  name: string
-  price: number
-  note: string
-  decideOn: ISODate
-  status: "waiting" | "bought" | "skipped"
-  decidedOn: ISODate | null
-  /** The expense it became, when bought. */
-  transactionId: string | null
-  createdAt: number
-}
-
 /** Who owes whom: a friend owes the user, or the user owes a friend. */
 export type IouDirection = "owed_to_me" | "i_owe"
 
@@ -183,8 +169,6 @@ export interface Settings {
   promptPayId?: string
   /** Monthly-bill suggestions the user said aren't bills (lib/habits.ts keys). */
   dismissedRecurring?: string[]
-  /** Currency each trip (tag) is logged in abroad, e.g. { "เที่ยวญี่ปุ่น": "JPY" }. */
-  tripCurrencies?: Record<string, import("./currencies").FxCurrency>
   /** Day of the month the user's month starts (payday), 1–31; 1 or unset is the calendar month (lib/period.ts). */
   cycleStartDay?: number
   /** Yearly renewals the user said they still use (lib/renewals.ts ids), so the review card stays away. */
@@ -197,14 +181,6 @@ export interface Settings {
   leftoverMonth?: string
   /** Picked profile picture (lib/avatars.ts key); the initial shows when unset. */
   avatar?: string
-  /** "Spent nothing" confirmations for the streak: for day `d`, made on day `at` (lib/streak.ts). */
-  noSpend?: { d: ISODate; at: ISODate }[]
-  /** Highest streak milestone already celebrated. */
-  streakMilestone?: number
-  /** Sunday of the latest perfect week already celebrated. */
-  perfectWeek?: ISODate
-  /** Streak as last worked out on a device, for the server's evening reminder: length, latest counted day, restores left. */
-  streak?: { n: number; last: ISODate | null; left: number }
 }
 
 export interface CustomCategory {

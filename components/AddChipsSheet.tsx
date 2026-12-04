@@ -8,7 +8,6 @@ import { useStore } from "@/lib/store"
 
 const META: Record<AddChip, { icon: IconName; label: string }> = {
   tag: { icon: "tag", label: "tags.add" },
-  currency: { icon: "globe", label: "fxEntry.chip" },
   tax: { icon: "percent", label: "tax.mark" },
   split: { icon: "users", label: "split.action" },
   slip: { icon: "scan", label: "slip.read" },

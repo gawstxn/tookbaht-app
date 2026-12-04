@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server"
 import { pusherFor, setUpVapid } from "@/lib/push"
-import { logReminderText, type StreakState } from "@/lib/pushText"
+import { logReminderText } from "@/lib/pushText"
 import { afterCron } from "@/lib/alerts"
 import { createSupabaseAdmin } from "@/lib/supabase/admin"
 
@@ -20,7 +20,7 @@ async function run(request: NextRequest) {
   const db = createSupabaseAdmin()
   const { data, error } = await db.rpc("pending_log_reminders")
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
-  const pending = (data ?? []) as { user_id: string; date: string; streak: number; streak_state: StreakState }[]
+  const pending = (data ?? []) as { user_id: string; date: string }[]
   if (!pending.length) return NextResponse.json({ reminders: 0, sent: 0 })
 
   let pusher: Awaited<ReturnType<typeof pusherFor>>
@@ -34,7 +34,7 @@ async function run(request: NextRequest) {
   }
   const delivered: { user_id: string; date: string }[] = []
   for (const r of pending) {
-    const text = logReminderText(pusher.lang(r.user_id), r.streak, r.streak_state)
+    const text = logReminderText(pusher.lang(r.user_id))
     if (await pusher.push(r.user_id, { ...text, tag: `log-${r.date}` }))
       delivered.push({ user_id: r.user_id, date: r.date })
   }

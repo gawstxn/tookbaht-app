@@ -1,6 +1,5 @@
 "use client"
 
-import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useMemo, useRef, useState } from "react"
 import { TabScreen } from "@/components/app"
@@ -12,10 +11,8 @@ import { FeedbackSheet } from "@/components/FeedbackSheet"
 import { InstallPrompt } from "@/components/InstallPrompt"
 import { PromptPayForm } from "@/components/PromptPayForm"
 import { Avatar, ProfileSheet } from "@/components/ProfileSheet"
-import { TierBadge } from "@/components/TierBadge"
 import { useCashFlow } from "@/components/cashflow"
 import { firstShortfall } from "@/lib/cashflow"
-import { useStreak } from "@/components/streak"
 import { Group, NavRow } from "@/components/settingsUi"
 import { BackupError, backupFileName, makeBackup, parseBackup, type BackupData } from "@/lib/backup"
 import { TYPE_META, categoryLabel } from "@/lib/constants"
@@ -34,7 +31,6 @@ export default function ProfilePage() {
   const subscriptions = useStore((s) => s.subscriptions)
   const ious = useStore((s) => s.ious)
   const savingsGoals = useStore((s) => s.savingsGoals)
-  const wishes = useStore((s) => s.wishes)
   const goals = useStore((s) => s.goals)
   const settings = useStore((s) => s.settings)
   const usdRate = useStore((s) => s.usdRate)
@@ -45,10 +41,8 @@ export default function ProfilePage() {
   const owedCount = useMemo(() => debtsByPerson(ious).length, [ious])
   const cashFlows = useCashFlow()
   const cashShort = useMemo(() => firstShortfall(cashFlows), [cashFlows])
-  const waitingWishes = wishes.filter((w) => w.status === "waiting").length
   const myCategories = (settings.customCategories ?? []).filter((c) => !c.hidden).length
   const { t: tr } = useTranslation()
-  const streak = useStreak()
   const [sheet, setSheet] = useState<
     | ""
     | "profile"
@@ -116,7 +110,7 @@ export default function ProfilePage() {
   }
 
   const exportBackup = () => {
-    const file = makeBackup({ accounts, transactions, subscriptions, ious, savingsGoals, wishes, goals, settings })
+    const file = makeBackup({ accounts, transactions, subscriptions, ious, savingsGoals, goals, settings })
     download(new Blob([JSON.stringify(file, null, 1)], { type: "application/json" }), backupFileName())
   }
 
@@ -147,7 +141,6 @@ export default function ProfilePage() {
           subscriptions: subscriptions.map((s) => s.id),
           ious: ious.map((i) => i.id),
           savingsGoals: savingsGoals.map((g) => g.id),
-          wishes: wishes.map((w) => w.id),
         },
       )
       await load(userId)
@@ -172,11 +165,7 @@ export default function ProfilePage() {
           aria-label={tr("profile.editTitle")}
           className="flex items-center gap-4 text-left"
         >
-          <span className="shrink-0 rounded-full p-[3px]" style={{ background: streak.tier.tone }}>
-            <span className="block rounded-full bg-hero p-[2px]">
-              <Avatar name={user?.name} avatar={settings.avatar} size={56} />
-            </span>
-          </span>
+          <Avatar name={user?.name} avatar={settings.avatar} size={56} />
           <div className="flex min-w-0 grow flex-col gap-0.5">
             <span className="truncate font-serif text-xl font-bold">{user?.name}</span>
             <span className="truncate text-[13px] text-on-ink-muted">{user?.email}</span>
@@ -188,20 +177,6 @@ export default function ProfilePage() {
             <Icon name="pencil" size={16} strokeWidth={2} />
           </span>
         </button>
-        <Link
-          href="/streak"
-          className="flex min-h-9 items-center gap-2 border-t border-ink-line pt-3 text-xs text-on-ink-muted"
-        >
-          <span className="flex items-center gap-1">
-            <TierBadge tier={streak.tier} size={16} />
-            <span className="font-semibold text-on-hero">{tr(`streak.tier.${streak.tier.key}`)}</span>
-          </span>
-          <span className="flex grow items-center gap-1">
-            <Icon name="flame" size={13} strokeWidth={2.2} className={streak.doneToday ? "text-lime" : undefined} />
-            {tr("streak.days", { count: streak.current })}
-          </span>
-          <Icon name="chevronRight" size={14} strokeWidth={2.2} />
-        </Link>
       </section>
 
       <InstallPrompt variant="row" />
@@ -237,11 +212,6 @@ export default function ProfilePage() {
           label={tr("ious.title")}
           value={owedCount ? tr("ious.people", { count: owedCount }) : undefined}
           onClick={() => router.push("/ious")}
-        />
-        <NavRow
-          label={tr("wish.title")}
-          value={waitingWishes ? tr("wish.waitingCount", { count: waitingWishes }) : undefined}
-          onClick={() => router.push("/wishlist")}
         />
         <NavRow
           label={tr("savings.title")}

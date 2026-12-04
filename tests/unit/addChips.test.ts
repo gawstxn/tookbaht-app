@@ -8,11 +8,11 @@ describe("chipOrder", () => {
   })
 
   it("follows the stored order and puts the rest last", () => {
-    expect(chipOrder({ order: ["slip", "tag"] })).toEqual(["slip", "tag", "currency", "tax", "split"])
+    expect(chipOrder({ order: ["slip", "tag"] })).toEqual(["slip", "tag", "tax", "split"])
   })
 
   it("ignores unknown and repeated keys", () => {
-    expect(chipOrder({ order: ["nope", "tax", "tax", "tag"] })).toEqual(["tax", "tag", "currency", "split", "slip"])
+    expect(chipOrder({ order: ["nope", "tax", "tax", "tag"] })).toEqual(["tax", "tag", "split", "slip"])
   })
 })
 
@@ -26,21 +26,32 @@ describe("visibleChips", () => {
   })
 
   it("leaves out hidden buttons", () => {
-    expect(visibleChips({ hidden: ["currency", "slip"] }, all)).toEqual(["tag", "tax", "split"])
+    expect(visibleChips({ hidden: ["tax", "slip"] }, all)).toEqual(["tag", "split"])
   })
 
   it("still shows a hidden button that holds a value", () => {
-    expect(visibleChips({ hidden: ["tag", "tax"] }, all, ["tag"])).toEqual(["tag", "currency", "split", "slip"])
+    expect(visibleChips({ hidden: ["tag", "tax"] }, all, ["tag"])).toEqual(["tag", "split", "slip"])
+  })
+})
+
+describe("chips removed in 2.0.0", () => {
+  it("drops a saved 'currency' button", () => {
+    expect(chipOrder({ order: ["currency", "slip", "tag"], hidden: ["currency"] })).toEqual([
+      "slip",
+      "tag",
+      "tax",
+      "split",
+    ])
+    expect(chipHidden({ hidden: ["currency", "tax"] })).toEqual(["tax"])
   })
 })
 
 describe("moveChip", () => {
   it("swaps with the neighbour and returns the full order", () => {
-    expect(moveChip(undefined, "tax", -1)).toEqual({ order: ["tag", "tax", "currency", "split", "slip"], hidden: [] })
-    expect(moveChip({ order: ["tag", "currency", "tax", "split", "slip"] }, "tag", 1).order).toEqual([
-      "currency",
-      "tag",
+    expect(moveChip(undefined, "split", -1)).toEqual({ order: ["tag", "split", "tax", "slip"], hidden: [] })
+    expect(moveChip({ order: ["tag", "tax", "split", "slip"] }, "tag", 1).order).toEqual([
       "tax",
+      "tag",
       "split",
       "slip",
     ])
@@ -58,12 +69,12 @@ describe("moveChip", () => {
 
 describe("toggleChip", () => {
   it("hides and shows again", () => {
-    const hidden = toggleChip(undefined, "currency")
-    expect(hidden.hidden).toEqual(["currency"])
-    expect(chipHidden(toggleChip(hidden, "currency"))).toEqual([])
+    const hidden = toggleChip(undefined, "split")
+    expect(hidden.hidden).toEqual(["split"])
+    expect(chipHidden(toggleChip(hidden, "split"))).toEqual([])
   })
 
   it("keeps the order", () => {
-    expect(toggleChip({ order: ["slip", "tag"] }, "tax").order).toEqual(["slip", "tag", "currency", "tax", "split"])
+    expect(toggleChip({ order: ["slip", "tag"] }, "tax").order).toEqual(["slip", "tag", "tax", "split"])
   })
 })

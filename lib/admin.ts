@@ -36,7 +36,6 @@ export interface AdminUserDetail {
   subscriptions: number
   ious: number
   savingsGoals: number
-  wishes: number
   entries: number
   /**
    * Entries added in the last 24 hours / 7 days. 20,000 entries built up over years is a heavy
@@ -59,7 +58,6 @@ export const ROW_CAPS = {
   subscriptions: 300,
   ious: 5_000,
   savingsGoals: 100,
-  wishes: 2_000,
   feedback: 100,
 } as const
 
@@ -134,7 +132,6 @@ export async function fetchAdminUserDetail(sb: SupabaseClient, userId: string): 
     subscriptions: Number(r.subscriptions),
     ious: Number(r.ious),
     savingsGoals: Number(r.savings_goals),
-    wishes: Number(r.wishes),
     entries: Number(r.entries),
     entriesDay: Number(r.entries_day),
     entriesWeek: Number(r.entries_week),

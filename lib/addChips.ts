@@ -1,5 +1,5 @@
 /** The optional buttons under the note field on the add screen, in their default order. */
-export const ADD_CHIPS = ["tag", "currency", "tax", "split", "slip"] as const
+export const ADD_CHIPS = ["tag", "tax", "split", "slip"] as const
 export type AddChip = (typeof ADD_CHIPS)[number]
 
 /** What the user chose (profiles.settings.addChips): their order, and the buttons they hid. */
@@ -21,7 +21,7 @@ export function chipHidden(prefs?: ChipPrefs): AddChip[] {
 
 /**
  * The buttons to show, in order: only those available on this screen (income has no tax
- * mark, a transfer has no currency…), minus hidden ones — except a hidden one that already
+ * mark, a transfer has no split…), minus hidden ones — except a hidden one that already
  * holds a value (`keep`), so an edited entry never carries something the screen doesn't show.
  */
 export function visibleChips(prefs: ChipPrefs | undefined, available: AddChip[], keep: AddChip[] = []): AddChip[] {

@@ -23,7 +23,6 @@ export function useNotifications() {
   const subscriptions = useStore((s) => s.subscriptions)
   const goals = useStore((s) => s.goals)
   const settings = useStore((s) => s.settings)
-  const wishes = useStore((s) => s.wishes)
   const now = useSyncExternalStore(subscribeMinute, minuteNow, () => 0)
   const items = useMemo(
     () =>
@@ -33,14 +32,13 @@ export function useNotifications() {
             transactions,
             subscriptions,
             goals,
-            wishes,
             today: todayISO(),
             now,
             startDay: cycleStartDay(settings),
             billSkipped: settings.billSkipped,
           })
         : [],
-    [accounts, transactions, subscriptions, goals, wishes, now, settings],
+    [accounts, transactions, subscriptions, goals, now, settings],
   )
   const unread = items.filter((n) => isUnread(n, settings))
   return { items, unread, settings }
@@ -55,7 +53,6 @@ export const NOTIF_STYLE: Record<NotifKind, { icon: IconName; bg: string; fg: st
   weekly: { icon: "chart", bg: "var(--color-chip)", fg: "var(--color-ink)" },
   summary: { icon: "chart", bg: "var(--color-lime-tint)", fg: "var(--color-lime-ink)" },
   price: { icon: "tag", bg: "var(--color-warn-tint)", fg: "var(--color-warn-ink)" },
-  wish: { icon: "bag", bg: "var(--color-income-tint)", fg: "var(--color-income)" },
   renew: { icon: "calendar", bg: "var(--color-warn-tint)", fg: "var(--color-warn-ink)" },
 }
 

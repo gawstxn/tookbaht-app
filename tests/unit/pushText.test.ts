@@ -106,20 +106,20 @@ describe("push texts", () => {
       "รับ ฿1,000 · จ่าย ฿1,500 · ขาด −฿500",
     )
   })
-  it("nudges in the user's language", () => {
-    expect(logReminderText("th").title).toBe("วันนี้จดรายการหรือยัง?")
-    expect(logReminderText("en").title).toBe("Anything to log today?")
-  })
-  it("mentions the streak when there is one, or invites starting one", () => {
-    expect(logReminderText("th", 0, null)).toMatchObject({
-      body: "จดรายจ่ายของวันนี้ แล้วเริ่มนับวันจดต่อเนื่อง",
+  it("nudges in the user's language without a streak", () => {
+    expect(logReminderText("th")).toEqual({
+      title: "วันนี้มีอะไรจดไหม",
+      body: "จดรายจ่ายของวันนี้ไว้ก่อนลืม",
       url: "/add",
     })
-    expect(logReminderText("th", 12, "keep")).toMatchObject({ title: "จดต่อเนื่องมา 12 วันแล้ว", url: "/add" })
-    expect(logReminderText("en", 12, "keep").title).toBe("12-day streak")
-    expect(logReminderText("th", 12, "restore")).toMatchObject({
-      body: "ย้อนไปจดเพื่อรักษาความต่อเนื่อง 12 วันไว้",
-      url: "/streak",
+    expect(logReminderText("en")).toEqual({
+      title: "Anything to log today?",
+      body: "Log today's spending before you forget",
+      url: "/add",
     })
+    for (const lang of ["th", "en"] as const) {
+      const { title, body } = logReminderText(lang)
+      expect(`${title} ${body}`).not.toMatch(/streak|ต่อเนื่อง/)
+    }
   })
 })
