@@ -21,17 +21,13 @@ export const RELEASES: { version: string; items: { key: string; icon: IconName }
   { version: "1.42.0", items: [{ key: "trials", icon: "gift" }] },
   { version: "1.41.0", items: [{ key: "renewReview", icon: "calendar" }] },
   { version: "1.40.0", items: [{ key: "payShare", icon: "qr" }] },
-  { version: "1.39.0", items: [{ key: "perfectWeek", icon: "flame" }] },
   { version: "1.38.0", items: [{ key: "payCycle", icon: "calendar" }] },
   { version: "1.37.0", items: [{ key: "cashflow", icon: "calendar" }] },
-  { version: "1.36.0", items: [{ key: "tierArt", icon: "flame" }] },
-  { version: "1.35.0", items: [{ key: "tiers", icon: "flame" }] },
   { version: "1.34.0", items: [{ key: "monthCard", icon: "share" }] },
   { version: "1.33.0", items: [{ key: "tripCurrency", icon: "globe" }] },
   { version: "1.32.0", items: [{ key: "leftover", icon: "target" }] },
   { version: "1.31.0", items: [{ key: "forecast", icon: "chart" }] },
   { version: "1.30.0", items: [{ key: "hideAmounts", icon: "eyeOff" }] },
-  { version: "1.29.0", items: [{ key: "streak", icon: "flame" }] },
   {
     version: "1.28.0",
     items: [

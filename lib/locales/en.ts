@@ -1283,62 +1283,6 @@ const en: Messages = {
       other: "Check the conditions with the Revenue Department",
     },
   },
-  streak: {
-    title: "Streak",
-    chipLabel: "{{count}}-day streak",
-    days_one: "{{count}} day",
-    days_other: "{{count}} days",
-    unit_one: "day",
-    unit_other: "days",
-    statusDone: "Logged today",
-    statusPending: "Not logged yet today",
-    statusMissed: "You missed a day: go back and log it to keep your streak",
-    toNext: "{{count}} more days to {{tier}}",
-    topTier: "Top tier reached",
-    tiersTitle: "All tiers",
-    tiersLead_one:
-      "Tiers rise with the total days you've logged, streak or not, and never drop. You've logged {{count}} day so far.",
-    tiersLead_other:
-      "Tiers rise with the total days you've logged, streak or not, and never drop. You've logged {{count}} days so far.",
-    tierStart: "Starting tier",
-    tierNeeds: "{{count}} days logged",
-    tierYou: "You're here",
-    tierPassed: "Reached",
-    tierLeft_one: "{{count}} more day",
-    tierLeft_other: "{{count}} more days",
-    missedTitle: "{{day}}: nothing logged",
-    missedLead:
-      "Log that day's entries, or confirm you spent nothing, to keep your streak. {{left}} of {{quota}} restores left this month.",
-    noQuota: "You've used this month's restores; your streak starts again.",
-    logThatDay: "Log that day",
-    noSpendThatDay: "Spent nothing",
-    todayTitle: "Spent nothing today?",
-    todayLead: "Log an entry as usual, or confirm you spent nothing: either counts for today.",
-    noSpendToday: "I spent nothing today",
-    noSpendSaved: "Marked today as no spending",
-    restoredToast: "Streak restored",
-    milestone: "{{count}}-day streak reached",
-    best: "Longest streak",
-    total: "Days logged",
-    dayDone: "Logged",
-    dayRestored: "Restored",
-    weekTitle: "This week",
-    weekLead: "Log every day on the day, Sunday to Saturday, for a perfect week. Restored days don't count toward it.",
-    weekDone: "Perfect week: every day logged on the day",
-    perfectWeeks_one: "{{count}} perfect week so far",
-    perfectWeeks_other: "{{count}} perfect weeks so far",
-    perfectWeekToast: "Perfect week: all 7 days logged",
-    bonusNote: "Includes one extra for keeping last month within budget.",
-    rulesTitle: "How it works",
-    ruleCount:
-      "Log at least one entry yourself, or confirm you spent nothing, and the day counts. Charges logged automatically don't count.",
-    ruleRestore:
-      "Missed a day? Go back and log it within 2 days. One restore a month (two from a 30-day streak, three from 100 days); they reset when your month starts.",
-    ruleBudget: "Kept last month's spending within your overall budget? You get one extra restore this month.",
-    rulePerfect: "Log every day of a week, Sunday to Saturday, on the day itself for a perfect week.",
-    ruleTier: "Your tier rises with the total days you've logged and never drops, even if a streak ends.",
-    tier: { coin: "Coin", note: "Note", wad: "Small wad", stack: "Thick stack", bag: "Money bag", safe: "Safe" },
-  },
   whatsNew: {
     title: "What's new in v{{version}}",
     floatingTabBar: {
@@ -1385,10 +1329,6 @@ const en: Messages = {
       title: "QR images that say what it's for",
       body: "The PromptPay QR you share now shows the amount and each debt it covers, so friends see what they're paying for. Can't share an image? Tap Copy message and paste it in the chat. On a trip split, tap QR next to anyone who owes you.",
     },
-    perfectWeek: {
-      title: "Perfect weeks, and a restore for staying on budget",
-      body: "The streak screen shows this week, Sunday to Saturday: log every day on the day for a perfect week. Keep a month within your overall budget and the next month gives you one extra restore for a missed day.",
-    },
     payCycle: {
       title: "Start your month on payday",
       body: "Profile → Settings → Month starts on. Pick the day your salary comes in, say the 25th, and what's left, budgets, rollover and the monthly summary count from then until the day before your next payday.",
@@ -1396,14 +1336,6 @@ const en: Messages = {
     cashflow: {
       title: "Will it cover?",
       body: "My accounts → Will it cover? shows each account day by day for the next 30 days, from salary, bills, installments and card bills. If an account will run short, Home warns you ahead of time.",
-    },
-    tierArt: {
-      title: "New tiers: from Coin to Safe",
-      body: "Streak tiers have new names and icons, and the money grows as you log: Coin, Note, Small wad, Thick stack, Money bag, then Safe, coloured from bronze, silver and gold up to gems.",
-    },
-    tiers: {
-      title: "See every money tier",
-      body: "On the streak screen, tap your tier to see all six, from Coin to the 1,000-baht note, how many days each takes, and where you are.",
     },
     monthCard: {
       title: "Share your month",
@@ -1424,10 +1356,6 @@ const en: Messages = {
     hideAmounts: {
       title: "Hide amounts",
       body: "Tap the eye on the Home card and every amount turns into ฿•••, handy in public or before sharing a screenshot. Tap again to show them. Set per device.",
-    },
-    streak: {
-      title: "Streaks and money tiers",
-      body: "Tap the flame on Home to see your logging streak, restore a missed day, and climb from Coin to the 1,000-baht note. Spent nothing today? Confirm it and the day still counts.",
     },
     profileLook: {
       title: "Your name and picture",

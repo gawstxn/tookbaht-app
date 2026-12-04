@@ -32,5 +32,5 @@ grant execute on function public.pending_log_reminders() to service_role;
 
 -- Settings that belonged to removed features (streak, foreign-currency trips).
 update public.profiles
-   set settings = settings - 'streak' - 'noSpend' - 'streakMilestone' - 'tripCurrencies'
- where settings ?| array['streak', 'noSpend', 'streakMilestone', 'tripCurrencies'];
+   set settings = settings - 'streak' - 'noSpend' - 'streakMilestone' - 'perfectWeek' - 'tripCurrencies'
+ where settings ?| array['streak', 'noSpend', 'streakMilestone', 'perfectWeek', 'tripCurrencies'];
