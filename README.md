@@ -30,6 +30,14 @@
 
 ## Features
 
+### Finding your way
+
+- **Four tabs:** Home, Features, Calendar and Me, with the add button in the middle.
+- **Home** shows what's left this month, today's allowance, the cards that need you, and up to 8 **shortcuts** you pick (edit them from Home; they follow your account).
+- **Features** lists every screen in four groups with a search.
+- **Money calendar:** what went out each day so far, and the bills, money in and card due dates on the days ahead.
+- **Accent colour:** purple by default or the original green, per device, next to the light / dark theme.
+
 ### Logging money
 
 - Income, expenses and transfers on a number pad that also adds up (`120+85` saves 205). Edit, delete, undo.

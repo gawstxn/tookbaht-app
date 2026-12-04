@@ -1164,6 +1164,16 @@ const en: Messages = {
     },
   },
   whatsNew: {
+    newfeat: { title: "Tookbaht is now Newfeat", body: "A new logo and colour. All your data is still here." },
+    tabs: { title: "New tabs and Home shortcuts", body: "Every feature is on the Features tab; pin up to 8 to Home" },
+    moneyCalendar: {
+      title: "Money calendar",
+      body: "See what you spent each day, and which days have bills, money in or a card due",
+    },
+    accent: {
+      title: "Pick your accent colour",
+      body: "Purple by default; switch back to the original green on the Me tab",
+    },
     title: "What's new in v{{version}}",
     floatingTabBar: {
       title: "A floating tab bar",

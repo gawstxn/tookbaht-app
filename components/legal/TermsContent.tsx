@@ -24,7 +24,8 @@ function TermsTh() {
         <h2>1. แอปนี้คืออะไร</h2>
         <p>
           Newfeat เป็นเครื่องมือช่วยบันทึกรายรับ รายจ่าย การโอน subscriptions และเป้าหมายการเงินส่วนตัว
-          แอปไม่ได้เชื่อมต่อกับธนาคาร ไม่ได้โอนหรือถือเงินแทนคุณ ตัวเลขทั้งหมดมาจากข้อมูลที่คุณบันทึกเอง
+          แอปไม่ได้เชื่อมต่อกับธนาคาร ไม่ได้โอนหรือถือเงินแทนคุณ ตัวเลขทั้งหมดมาจากข้อมูลที่คุณบันทึกเอง Newfeat
+          คือบริการเดิมที่เคยชื่อ ทุกบาท (Tookbaht) บัญชีและข้อมูลของคุณยังอยู่ครบเหมือนเดิม
         </p>
       </section>
 
@@ -129,7 +130,8 @@ function TermsEn() {
         <h2>1. What the app is</h2>
         <p>
           Newfeat helps you record income, expenses, transfers, subscriptions and personal money goals. It doesn&apos;t
-          connect to banks and never moves or holds money for you. Every number comes from what you enter.
+          connect to banks and never moves or holds money for you. Every number comes from what you enter. Newfeat is
+          the same service that used to be called Tookbaht; your account and data are unchanged.
         </p>
       </section>
 
