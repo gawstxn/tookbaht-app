@@ -63,11 +63,7 @@ export default function OverviewPage() {
 
   return (
     <TabScreen>
-      <TabHeader
-        title={tr("overview.title")}
-        subtitle={<MonthSwitcher />}
-        actions={<NotificationBell />}
-      />
+      <TabHeader title={tr("overview.title")} subtitle={<MonthSwitcher />} actions={<NotificationBell />} />
 
       <HeroCard>
         <div className="flex flex-col gap-1">

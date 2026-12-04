@@ -235,10 +235,7 @@ function AddForm() {
         />
       ) : null,
   }
-  const keep: AddChip[] = [
-    ...(tag ? (["tag"] as const) : []),
-    ...(taxType ? (["tax"] as const) : []),
-  ]
+  const keep: AddChip[] = [...(tag ? (["tag"] as const) : []), ...(taxType ? (["tax"] as const) : [])]
   const shownChips = visibleChips(
     chipPrefs,
     ADD_CHIPS.filter((k) => chipEls[k]),
@@ -322,9 +319,7 @@ function AddForm() {
           className="font-mono text-[44px] leading-tight font-semibold tracking-tight"
           style={{ color: meta.color }}
         >
-          {value < 0 ? "−" : meta.sign}
-          ฿
-          {amountText.replace("-", "")}
+          {value < 0 ? "−" : meta.sign}฿{amountText.replace("-", "")}
         </span>
       </output>
       {editing?.origAmount && editing.fxRate ? (

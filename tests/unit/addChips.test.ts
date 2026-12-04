@@ -36,7 +36,12 @@ describe("visibleChips", () => {
 
 describe("chips removed in 2.0.0", () => {
   it("drops a saved 'currency' button", () => {
-    expect(chipOrder({ order: ["currency", "slip", "tag"], hidden: ["currency"] })).toEqual(["slip", "tag", "tax", "split"])
+    expect(chipOrder({ order: ["currency", "slip", "tag"], hidden: ["currency"] })).toEqual([
+      "slip",
+      "tag",
+      "tax",
+      "split",
+    ])
     expect(chipHidden({ hidden: ["currency", "tax"] })).toEqual(["tax"])
   })
 })
@@ -44,7 +49,12 @@ describe("chips removed in 2.0.0", () => {
 describe("moveChip", () => {
   it("swaps with the neighbour and returns the full order", () => {
     expect(moveChip(undefined, "split", -1)).toEqual({ order: ["tag", "split", "tax", "slip"], hidden: [] })
-    expect(moveChip({ order: ["tag", "tax", "split", "slip"] }, "tag", 1).order).toEqual(["tax", "tag", "split", "slip"])
+    expect(moveChip({ order: ["tag", "tax", "split", "slip"] }, "tag", 1).order).toEqual([
+      "tax",
+      "tag",
+      "split",
+      "slip",
+    ])
   })
 
   it("does nothing at either end", () => {

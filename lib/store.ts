@@ -131,7 +131,6 @@ interface Actions {
   /** Put money towards a manual goal (negative takes some out). */
   addToSavings: (id: string, amount: number) => void
 
-
   /** Send a problem report from the profile screen. Resolves false when it couldn't be sent. */
   sendFeedback: (message: string, page: string) => Promise<boolean>
 

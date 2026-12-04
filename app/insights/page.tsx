@@ -151,7 +151,6 @@ export default function InsightsPage() {
             </table>
           </Card>
 
-
           {forecast && sel.month === current ? <ForecastCard forecast={forecast} period={period} /> : null}
 
           {unusual.length ? (

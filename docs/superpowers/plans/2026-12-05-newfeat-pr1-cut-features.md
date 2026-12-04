@@ -34,11 +34,13 @@
 ### Task 1: Evening reminder without the streak (DB + push text)
 
 **Files:**
+
 - Create: `supabase/migrations/20261205000000_reminder_without_streak.sql`
 - Modify: `lib/pushText.ts:157-186`, `app/api/cron/evening/route.ts:3,23,37`
 - Test: `tests/db/logReminders.test.ts` (replace the "says where the streak stands…" case), `tests/unit/pushText.test.ts` (replace the "mentions the streak…" case)
 
 **Interfaces:**
+
 - Produces: `pending_log_reminders()` returns `table (user_id uuid, date date)`. It is still service-role only and keeps the same filters minus the `noSpend` clause.
 - Produces: `logReminderText(lang: Lang): { title: string; body: string; url: "/add" }`. `StreakState` is deleted.
 
@@ -54,11 +56,13 @@
 ### Task 2: Remove the streak from the app
 
 **Files:**
+
 - Delete: `app/streak/` (whole folder), `components/streak.tsx`, `components/TierBadge.tsx`, `lib/streak.ts`, `tests/unit/streak.test.ts`, and any tier art assets only these import (check `public/` with grep for `tier`)
 - Modify: `app/page.tsx:14,72,77` (drop `StreakChip`, `StreakSync`), `app/profile/page.tsx:15,18,51,175-201` (drop the tier ring and the `/streak` link; the avatar keeps a plain ring or none, matching the surrounding hero styling), `lib/store.ts:150,1025-1029` (drop the `noSpend` action and its type), `lib/types.ts:200-207` (drop `noSpend`, `streakMilestone`, `streak`), `app/add/page.tsx:83` (comment only: `?date=` starts on a past day), locales (`streak.*`, `whatsNew.streak|tiers|tierArt|perfectWeek`, and any `notif`/`settings` keys used only by the streak), `lib/whatsNew.ts` (remove those four items)
 - Test: `tests/unit/whatsNew.test.ts` (existing tests must still pass)
 
 **Interfaces:**
+
 - Consumes: Task 1's `logReminderText(lang)`.
 - Produces: `Settings` without `noSpend` / `streakMilestone` / `streak`.
 
@@ -71,12 +75,14 @@
 ### Task 3: Remove the wishlist (DB, store, backup, admin, notifications)
 
 **Files:**
+
 - Create: `supabase/migrations/20261205000001_drop_wishes.sql`
 - Delete: `app/wishlist/`, `lib/wishes.ts`, `tests/unit/wishes.test.ts`, `tests/db/wishes.test.ts`
 - Modify: `lib/types.ts` (`Wish`), `lib/db.ts:13,83-90,184,284,326-368`, `lib/store.ts:19,42,135-141,169,190,203,354,853-935`, `lib/backup.ts:12,37,110-131`, `lib/legacyImport.ts:17,149-152,180,188`, `lib/notifications.ts:13,54,60,220-230`, `components/notifications.tsx:26,36,43,58`, `lib/admin.ts:39,62,137`, `lib/alertText.ts:70`, `app/admin/users/page.tsx:282`, `app/profile/page.tsx` (the wishlist row), locales (`wish.*`, `notif.wishReady*`, `whatsNew.wishlist`), `lib/whatsNew.ts`, `components/legal/PrivacyContent.tsx` (Wishlist paragraph, both languages)
 - Test: `tests/db/admin.test.ts:80`, `tests/unit/backup.test.ts`, `tests/unit/notifications.test.ts`, `tests/unit/errorReport.test.ts` (drop `wishes` from fixtures)
 
 **Interfaces:**
+
 - Produces: `admin_user_detail(p_user uuid)` returns `(accounts, subscriptions, ious, savings_goals, entries, entries_day, entries_week, feedback, feedback_day, push_devices, data_bytes)`. That is the old list without `wishes`, with the same grants. `AdminUserDetail` in `lib/admin.ts` and `ROW_CAPS` lose `wishes`.
 - Produces: `buildNotifications(input)` with no `wishes` field. The `"wish"` kind is removed from `NotifKind`.
 - Produces: `BackupData` without `wishes`. `parseBackup(raw)` ignores any `wishes` it finds.
@@ -103,6 +109,7 @@
 ### Task 4: Remove foreign-currency entry (keep USD)
 
 **Files:**
+
 - Delete: `components/CurrencySheet.tsx`, `lib/fxRates.ts`
 - Modify:
   - `app/add/page.tsx:10,26-28,90-145,184,224-227,243-255,294,381-397`: remove the currency chip, `foreign`, `dayRate`, the converted line, and `tripCurrencies`. The editing branch at 412-414, which shows an existing entry's original amount, stays.
@@ -118,6 +125,7 @@
 - Test: `tests/unit/addChips.test.ts`, `tests/unit/currencies.test.ts`
 
 **Interfaces:**
+
 - Produces: `AddChip = "tag" | "tax" | "split" | "slip"`.
 - Produces: `GET /api/rates` returns `{ usd: UsdRate | null }` and ignores query params.
 
@@ -133,6 +141,7 @@
 ### Task 5: Remove the month-card share image
 
 **Files:**
+
 - Delete: `components/MonthCardSheet.tsx`, `lib/monthCard.ts`, `tests/unit/monthCard.test.ts`
 - Modify: `app/insights/page.tsx:7,~155-172` (remove the share row, the `sharing` state and the sheet; the monthly stats stay), locales (`monthCard.*`, `whatsNew.monthCard`), `lib/whatsNew.ts`
 

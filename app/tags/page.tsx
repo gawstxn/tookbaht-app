@@ -67,9 +67,7 @@ export default function TagsPage() {
       <Sheet open={!!open && !selected} onClose={() => setOpen(null)} title={shown?.tag ?? ""}>
         {shown ? (
           <>
-            <p className="text-sm text-muted">
-              {t("tags.total", { amount: baht(shown.spent), count: shown.count })}
-            </p>
+            <p className="text-sm text-muted">{t("tags.total", { amount: baht(shown.spent), count: shown.count })}</p>
             {byCat.length ? (
               <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted">
                 {byCat.map(([key, amount]) => (

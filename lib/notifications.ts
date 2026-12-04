@@ -9,8 +9,7 @@ import { t } from "./i18n"
 import { REPAY_CATEGORY, accountDue, daysLeftInMonth, monthTransactions, nextCharge, summarize } from "./selectors"
 import type { Account, Goals, Settings, Subscription, Transaction } from "./types"
 
-export type NotifKind =
-  "due" | "over" | "near" | "autolog" | "income" | "weekly" | "summary" | "price" | "renew"
+export type NotifKind = "due" | "over" | "near" | "autolog" | "income" | "weekly" | "summary" | "price" | "renew"
 
 export interface AppNotification {
   id: string

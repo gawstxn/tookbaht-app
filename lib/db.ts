@@ -1,16 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js"
 import type { FxCurrency } from "./currencies"
-import type {
-  Account,
-  Currency,
-  Goals,
-  Iou,
-  SavingsGoal,
-  Settings,
-  Subscription,
-  Transaction,
-  User,
-} from "./types"
+import type { Account, Currency, Goals, Iou, SavingsGoal, Settings, Subscription, Transaction, User } from "./types"
 
 /* Row shapes as stored in Postgres (snake_case). Numeric columns may arrive as strings. */
 
@@ -287,29 +277,28 @@ const PAGE = 1000
 
 /** Everything the app shows for the signed-in user. */
 export async function fetchAll(sb: SupabaseClient, userId: string) {
-  const [profile, accounts, subscriptions, goals, transactions, rate, session, ious, savings] =
-    await Promise.all([
-      sb
-        .from("profiles")
-        .select("name, email, settings, deletion_requested_at, role")
-        .eq("id", userId)
-        .single<ProfileRow>(),
-      sb.from("accounts").select("*").order("sort_order").order("created_at").returns<AccountRow[]>(),
-      sb.from("subscriptions").select("*").order("created_at").returns<SubscriptionRow[]>(),
-      sb.from("goals").select("*").eq("user_id", userId).maybeSingle<GoalsRow>(),
-      fetchTransactions(sb),
-      sb
-        .from("exchange_rates")
-        .select("rate, date")
-        .eq("currency", "USD")
-        .order("date", { ascending: false })
-        .limit(1)
-        .maybeSingle<{ rate: Num; date: string }>(),
-      // Read from local storage; no request.
-      sb.auth.getSession(),
-      sb.from("ious").select("*").order("date").order("created_at").returns<IouRow[]>(),
-      sb.from("savings_goals").select("*").order("created_at").returns<SavingsGoalRow[]>(),
-    ])
+  const [profile, accounts, subscriptions, goals, transactions, rate, session, ious, savings] = await Promise.all([
+    sb
+      .from("profiles")
+      .select("name, email, settings, deletion_requested_at, role")
+      .eq("id", userId)
+      .single<ProfileRow>(),
+    sb.from("accounts").select("*").order("sort_order").order("created_at").returns<AccountRow[]>(),
+    sb.from("subscriptions").select("*").order("created_at").returns<SubscriptionRow[]>(),
+    sb.from("goals").select("*").eq("user_id", userId).maybeSingle<GoalsRow>(),
+    fetchTransactions(sb),
+    sb
+      .from("exchange_rates")
+      .select("rate, date")
+      .eq("currency", "USD")
+      .order("date", { ascending: false })
+      .limit(1)
+      .maybeSingle<{ rate: Num; date: string }>(),
+    // Read from local storage; no request.
+    sb.auth.getSession(),
+    sb.from("ious").select("*").order("date").order("created_at").returns<IouRow[]>(),
+    sb.from("savings_goals").select("*").order("created_at").returns<SavingsGoalRow[]>(),
+  ])
   for (const r of [profile, accounts, subscriptions, goals, ious, savings]) if (r.error) throw r.error
 
   const user: User = {
