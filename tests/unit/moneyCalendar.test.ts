@@ -147,3 +147,27 @@ describe("money calendar", () => {
     expect(day(m, "2026-06-20").events[0].estimate).toBe(true)
   })
 })
+
+describe("money calendar on today", () => {
+  it("keeps what is due today until it is logged", () => {
+    const subs = [sub({ id: "net", startDate: "2026-01-10", amount: 599, autoLog: false })]
+    const card = acc({ id: "card", name: "บัตร", kind: "credit", openingBalance: 0, dueDay: 10 })
+    const spend = tx({ accountId: "card", amount: 800, date: "2026-06-02" })
+    const m = moneyCalendar("2026-06", { txs: [spend], subs, accounts: [acc({}), card], today: "2026-06-10" })
+    expect(
+      day(m, "2026-06-10")
+        .events.map((e) => e.kind)
+        .sort(),
+    ).toEqual(["bill", "card"])
+    expect(m.upcoming).toBe(599)
+    const logged = tx({ date: "2026-06-10", amount: 599, subscriptionId: "net" })
+    const after = moneyCalendar("2026-06", {
+      txs: [spend, logged],
+      subs,
+      accounts: [acc({}), card],
+      today: "2026-06-10",
+    })
+    expect(day(after, "2026-06-10").events.map((e) => e.kind)).toEqual(["card"])
+    expect(after.upcoming).toBe(0)
+  })
+})

@@ -162,25 +162,22 @@ export default function CalendarPage() {
               ? tr("calendar.ahead", { date: selLabel })
               : selLabel}
         </h2>
-        {selected <= today ? (
-          dayTxs.length ? (
-            <ListCard>
-              {dayTxs.map((t) => (
-                <TxRow key={t.id} t={t} onClick={() => setDetail(t)} />
-              ))}
-            </ListCard>
-          ) : (
-            <Empty>{tr("calendar.empty")}</Empty>
-          )
-        ) : events.length ? (
+        {dayTxs.length ? (
+          <ListCard>
+            {dayTxs.map((t) => (
+              <TxRow key={t.id} t={t} onClick={() => setDetail(t)} />
+            ))}
+          </ListCard>
+        ) : null}
+        {/* Today shows what was logged and, under it, what is still due. */}
+        {events.length ? (
           <ListCard>
             {events.map((e, i) => (
               <EventRow key={i} e={e} />
             ))}
           </ListCard>
-        ) : (
-          <Empty>{tr("calendar.empty")}</Empty>
-        )}
+        ) : null}
+        {dayTxs.length || events.length ? null : <Empty>{tr("calendar.empty")}</Empty>}
       </section>
 
       <TxDetailSheet tx={detail} onClose={() => setDetail(null)} />

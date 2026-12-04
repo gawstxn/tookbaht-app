@@ -24,14 +24,14 @@ export interface CalendarDay {
 export interface CalendarMonth {
   days: CalendarDay[]
   spent: number
-  /** What the bills still ahead this month add up to (income and card payments apart). */
+  /** What the bills still due this month, today's unlogged ones included, add up to (income and cards apart). */
   upcoming: number
 }
 
 /**
  * One calendar month (YYYY-MM) of money: what was spent each day up to today, and what is
- * coming after it: schedules' charges and income, and credit-card due days. Transfers and
- * paused schedules are left out.
+ * due from today on: schedules' charges and income (today's only until they are logged), and
+ * credit-card due days. Transfers and paused schedules are left out.
  */
 export function moneyCalendar(
   month: string,
@@ -53,16 +53,18 @@ export function moneyCalendar(
   for (const t of txs)
     if (t.date >= first && t.date <= last && t.date <= today) byDay.set(t.date, [...(byDay.get(t.date) ?? []), t])
 
+  // Schedules already logged today: their charge for today is a transaction now, not an event.
+  const loggedToday = new Set(txs.filter((t) => t.date === today && t.subscriptionId).map((t) => t.subscriptionId))
   const events = new Map<ISODate, CalendarEvent[]>()
   const add = (e: CalendarEvent) => {
-    if (e.date > today && e.date >= first && e.date <= last) events.set(e.date, [...(events.get(e.date) ?? []), e])
+    if (e.date >= today && e.date >= first && e.date <= last) events.set(e.date, [...(events.get(e.date) ?? []), e])
   }
 
-  if (last > today) {
+  if (last >= today) {
     for (const s of subs) {
       if (s.paused || (s.entryType !== "in" && s.entryType !== "out")) continue
       dueDatesUntil(s.startDate, s.cycle, last).forEach((date, i) => {
-        if (s.installments && i >= s.installments) return
+        if ((s.installments && i >= s.installments) || (date === today && loggedToday.has(s.id))) return
         add({
           date,
           kind: s.entryType === "in" ? "income" : "bill",
