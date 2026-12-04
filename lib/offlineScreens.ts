@@ -1,11 +1,20 @@
 import { useStore } from "./store"
 
 /** Screens kept by the service worker so they open offline. */
-const OFFLINE_PAGES = [
+export const OFFLINE_PAGES = [
   "/",
+  "/features",
+  "/calendar",
+  "/profile",
+  "/settings",
   "/transactions",
   "/subscriptions",
-  "/profile",
+  "/categories",
+  "/cashflow",
+  "/accounts/check",
+  "/insights/year",
+  "/tax",
+  "/tags",
   "/add",
   "/goals",
   "/goals/edit",

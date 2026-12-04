@@ -134,7 +134,7 @@ export function SubscriptionForm({
         ) : (
           <span
             aria-hidden="true"
-            className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-hero text-2xl font-bold text-lime"
+            className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-hero text-2xl font-bold text-accent-on-hero"
           >
             {(d.name.trim()[0] ?? "?").toUpperCase()}
           </span>

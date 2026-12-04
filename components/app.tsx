@@ -14,11 +14,11 @@ import type { Account, Subscription, Transaction } from "@/lib/types"
 import { Icon, type IconName } from "./ui/Icon"
 import { Monogram, cx } from "./ui/primitives"
 
-const TABS: { href: string; label: "home" | "transactions" | "monthly" | "profile"; icon: IconName }[] = [
+const TABS: { href: string; label: "home" | "features" | "calendar" | "me"; icon: IconName }[] = [
   { href: "/", label: "home", icon: "home" },
-  { href: "/transactions", label: "transactions", icon: "list" },
-  { href: "/subscriptions", label: "monthly", icon: "repeat" },
-  { href: "/profile", label: "profile", icon: "user" },
+  { href: "/features", label: "features", icon: "grid" },
+  { href: "/calendar", label: "calendar", icon: "calendar" },
+  { href: "/profile", label: "me", icon: "user" },
 ]
 
 export function BottomNav() {
@@ -56,7 +56,7 @@ function FloatingNav() {
       <Link
         href="/add"
         aria-label={tr("nav.add")}
-        className="flex h-12 w-12 items-center justify-center justify-self-center rounded-full bg-lime text-on-lime"
+        className="flex h-12 w-12 items-center justify-center justify-self-center rounded-full bg-accent text-on-accent"
       >
         <Icon name="plus" size={24} strokeWidth={2.4} />
       </Link>
@@ -97,7 +97,7 @@ function ClassicNav() {
       <Link
         href="/add"
         aria-label={tr("nav.add")}
-        className="-mt-[18px] flex h-14 w-14 items-center justify-center justify-self-center rounded-full bg-lime text-on-lime shadow-fab"
+        className="-mt-[18px] flex h-14 w-14 items-center justify-center justify-self-center rounded-full bg-accent text-on-accent shadow-fab"
       >
         <Icon name="plus" size={26} strokeWidth={2.4} />
       </Link>
@@ -193,7 +193,7 @@ export function DuePill({ days }: { days: number }) {
     <span
       className={cx(
         "rounded-full px-2 py-px text-[11px] font-semibold whitespace-nowrap",
-        days <= 7 ? "bg-lime text-on-lime" : "bg-chip",
+        days <= 7 ? "bg-accent text-on-accent" : "bg-chip",
       )}
     >
       {relativeDue(days)}

@@ -7,7 +7,7 @@ import { PrimaryButton, Sheet, cx } from "@/components/ui/primitives"
 import { AVATARS, NAME_MAX, avatarSrc, cleanName } from "@/lib/avatars"
 import { useStore } from "@/lib/store"
 
-/** The user's picked picture, or the first letter of their name on lime. */
+/** The user's picked picture, or the first letter of their name on the accent. */
 export function Avatar({ name, avatar, size }: { name?: string; avatar?: string; size: number }) {
   const src = avatarSrc(avatar)
   if (src) {
@@ -27,7 +27,7 @@ export function Avatar({ name, avatar, size }: { name?: string; avatar?: string;
   return (
     <span
       aria-hidden="true"
-      className="flex shrink-0 items-center justify-center rounded-full bg-lime font-bold text-on-lime"
+      className="flex shrink-0 items-center justify-center rounded-full bg-accent font-bold text-on-accent"
       style={{ width: size, height: size, fontSize: size * 0.4 }}
     >
       {(name?.trim()[0] ?? "?").toUpperCase()}
@@ -89,7 +89,7 @@ function ProfileFields({ onDone }: { onDone: () => void }) {
               !avatar ? "border-ink" : "border-transparent",
             )}
           >
-            <span className="absolute inset-0.5 flex items-center justify-center rounded-full bg-lime text-lg font-bold text-on-lime">
+            <span className="absolute inset-0.5 flex items-center justify-center rounded-full bg-accent text-lg font-bold text-on-accent">
               {(clean || user?.name || "?").trim()[0]?.toUpperCase() ?? "?"}
             </span>
           </button>

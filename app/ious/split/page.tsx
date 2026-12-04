@@ -129,7 +129,7 @@ function SplitForm() {
         <span
           className={cx(
             "h-2 w-2 shrink-0 rounded-full",
-            mode === "custom" && custom.yours < 0 ? "bg-peach" : "bg-lime",
+            mode === "custom" && custom.yours < 0 ? "bg-peach" : "bg-accent-on-hero",
           )}
         />
         <span className="grow">
@@ -138,7 +138,7 @@ function SplitForm() {
         <span
           className={cx(
             "font-mono text-[15px] font-semibold",
-            mode === "custom" && custom.yours < 0 ? "text-peach" : "text-lime",
+            mode === "custom" && custom.yours < 0 ? "text-peach" : "text-accent-on-hero",
           )}
         >
           {baht2(mode === "equal" ? share : Math.abs(custom.yours))}

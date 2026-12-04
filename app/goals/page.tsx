@@ -62,9 +62,9 @@ export default function GoalsPage() {
         <HeroCard label={tr("goals.summary")} className="gap-[18px]">
           {goals.incomeTarget > 0 ? (
             <div className="flex flex-col gap-2">
-              <MeterHead icon="in" color="var(--color-lime)" label={tr("goals.incomeGoal")} pct={incomePct} />
+              <MeterHead icon="in" color="var(--color-accent-on-hero)" label={tr("goals.incomeGoal")} pct={incomePct} />
               <Amount value={sum.income} of={goals.incomeTarget} />
-              <Bar value={incomePct} color="var(--color-lime)" />
+              <Bar value={incomePct} color="var(--color-accent-on-hero)" />
               <span className="text-xs text-on-ink-muted">
                 {sum.income >= goals.incomeTarget
                   ? tr("goals.reached")

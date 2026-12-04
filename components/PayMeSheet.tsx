@@ -71,7 +71,7 @@ export function PayMeSheet({
         more: (n) => t("promptpay.shareMore", { count: n }),
         money: baht2,
       })
-      const file = new File([png], "tookbaht-promptpay.png", { type: "image/png" })
+      const file = new File([png], "newfeat-promptpay.png", { type: "image/png" })
       const text = message()
       if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], text })
       else if (navigator.share) await navigator.share({ text })

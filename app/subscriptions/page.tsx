@@ -2,11 +2,11 @@
 
 import Link from "next/link"
 import { useState } from "react"
-import { DuePill, SubMono, TabScreen, TxIcon } from "@/components/app"
+import { DuePill, PushScreen, SubMono, TxIcon } from "@/components/app"
 import { billStatus, useOpenBills } from "@/components/bills"
 import { RecurringSuggestions } from "@/components/RecurringSuggestions"
 import { Icon } from "@/components/ui/Icon"
-import { Empty, HeroCard, IconButton, ListCard, TabHeader, cx } from "@/components/ui/primitives"
+import { Empty, HeroCard, IconButton, ListCard, PushHeader, cx } from "@/components/ui/primitives"
 import { SUB_CATEGORIES, TYPE_META } from "@/lib/constants"
 import { baht, cyclePer, shortDate, todayISO } from "@/lib/format"
 import { formatMoney, subTHB } from "@/lib/fx"
@@ -14,13 +14,21 @@ import type { Subscription } from "@/lib/types"
 import { chargesSoFar, isService, subscriptionTotals, upcomingSubscriptions } from "@/lib/selectors"
 import { inTrial } from "@/lib/trial"
 import { useTranslation } from "react-i18next"
+import { useGoBack } from "@/lib/nav"
 import { useStore } from "@/lib/store"
 
-const SEG_COLORS = ["var(--color-lime)", "var(--color-peach)", "var(--color-on-ink-faint)", "#7fa98f", "#8fa3c9"]
+const SEG_COLORS = [
+  "var(--color-accent-on-hero)",
+  "var(--color-peach)",
+  "var(--color-on-ink-faint)",
+  "#7fa98f",
+  "#8fa3c9",
+]
 
 export default function SubscriptionsPage() {
   const subscriptions = useStore((s) => s.subscriptions)
   const accounts = useStore((s) => s.accounts)
+  const goBack = useGoBack("/features")
   const { t: tr } = useTranslation()
   const today = todayISO()
   const [sort, setSort] = useState<"due" | "price">("due")
@@ -50,12 +58,13 @@ export default function SubscriptionsPage() {
   const openBills = useOpenBills()
 
   return (
-    <TabScreen>
-      <TabHeader
+    <PushScreen>
+      <PushHeader
         title={tr("subs.title")}
-        subtitle={tr("subs.active", { count: totals.count })}
-        actions={<IconButton href="/subscriptions/new" icon="plus" label={tr("subs.add")} variant="dark" />}
+        onBack={goBack}
+        action={<IconButton href="/subscriptions/new" icon="plus" label={tr("subs.add")} variant="dark" />}
       />
+      <p className="-mt-2 text-center text-[13px] text-muted">{tr("subs.active", { count: totals.count })}</p>
 
       <HeroCard>
         <div className="flex items-end justify-between">
@@ -94,13 +103,13 @@ export default function SubscriptionsPage() {
           </div>
         ) : null}
         <div className="-mt-1 flex min-h-9 items-center gap-2 border-t border-ink-line pt-2.5 text-xs text-on-ink-muted">
-          <Icon name="calendar" size={14} strokeWidth={2} className="text-lime" />
+          <Icon name="calendar" size={14} strokeWidth={2} className="text-accent-on-hero" />
           <span className="grow">{tr("subs.next7")}</span>
-          <span className="font-mono text-[13px] font-semibold text-lime">{baht(totals.next7)}</span>
+          <span className="font-mono text-[13px] font-semibold text-accent-on-hero">{baht(totals.next7)}</span>
         </div>
         {totals.count ? (
           <div className="-mt-2 flex min-h-9 items-center gap-2 text-xs text-on-ink-muted">
-            <Icon name="repeat" size={14} strokeWidth={2} className="text-lime" />
+            <Icon name="repeat" size={14} strokeWidth={2} className="text-accent-on-hero" />
             <span className="grow">{tr("subs.perYearAll")}</span>
             <span className="font-mono text-[13px] font-semibold">
               {baht(totals.perMonth * 12 + totals.perYearExtra)}
@@ -109,7 +118,7 @@ export default function SubscriptionsPage() {
         ) : null}
         {totals.trialCount ? (
           <div className="-mt-2 flex min-h-9 items-center gap-2 text-xs text-on-ink-muted">
-            <Icon name="gift" size={14} strokeWidth={2} className="text-lime" />
+            <Icon name="gift" size={14} strokeWidth={2} className="text-accent-on-hero" />
             <span className="grow">{tr("subs.trialsAfter", { count: totals.trialCount })}</span>
             <span className="font-mono text-[13px] font-semibold">
               +{baht(totals.trialPerMonth)}
@@ -229,7 +238,7 @@ export default function SubscriptionsPage() {
           </ListCard>
         </section>
       ) : null}
-    </TabScreen>
+    </PushScreen>
   )
 }
 

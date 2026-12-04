@@ -68,7 +68,7 @@ export default function CreditAccountPage() {
           <span className="text-[13px] text-on-ink-muted">{t("pay.available")}</span>
         </div>
         <span className="-mt-2 font-mono text-4xl font-semibold tracking-tight">{baht(credit.available)}</span>
-        <Bar value={credit.limit ? credit.used / credit.limit : 0} color="var(--color-lime)" />
+        <Bar value={credit.limit ? credit.used / credit.limit : 0} color="var(--color-accent-on-hero)" />
         <span className="-mt-2 text-xs text-on-ink-muted">
           {t("pay.usedOf", { used: baht(credit.used), limit: baht(credit.limit) })}
         </span>

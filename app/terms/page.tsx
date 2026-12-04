@@ -3,7 +3,7 @@ import { LegalPage } from "@/components/LegalPage"
 import { TERMS_UPDATED } from "@/lib/legal"
 import { TermsContent } from "@/components/legal/TermsContent"
 
-export const metadata: Metadata = { title: "Terms of Use — Tookbaht" }
+export const metadata: Metadata = { title: "Terms of Use — Newfeat" }
 
 export default function TermsPage() {
   return (

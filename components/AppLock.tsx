@@ -94,7 +94,7 @@ function LockScreen({ config, onUnlock }: { config: LockConfig; onUnlock: () => 
     >
       <span
         aria-hidden="true"
-        className="flex h-14 w-14 items-center justify-center rounded-2xl bg-hero font-mono text-[26px] font-semibold text-lime"
+        className="flex h-14 w-14 items-center justify-center rounded-2xl bg-hero font-mono text-[26px] font-semibold text-accent-on-hero"
       >
         ฿
       </span>

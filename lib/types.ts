@@ -181,6 +181,8 @@ export interface Settings {
   leftoverMonth?: string
   /** Picked profile picture (lib/avatars.ts key); the initial shows when unset. */
   avatar?: string
+  /** Features pinned to Home (lib/features.ts ids), at most 8; unset means the defaults, [] means none. */
+  shortcuts?: string[]
 }
 
 export interface CustomCategory {

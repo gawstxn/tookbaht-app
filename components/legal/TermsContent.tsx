@@ -15,7 +15,7 @@ function TermsTh() {
     <>
       <section>
         <p>
-          การเข้าสู่ระบบและใช้งาน Tookbaht (&quot;แอป&quot;) ถือว่าคุณยอมรับข้อกำหนดเหล่านี้ หากไม่ยอมรับ
+          การเข้าสู่ระบบและใช้งาน Newfeat (&quot;แอป&quot;) ถือว่าคุณยอมรับข้อกำหนดเหล่านี้ หากไม่ยอมรับ
           โปรดหยุดใช้งานแอป
         </p>
       </section>
@@ -23,8 +23,9 @@ function TermsTh() {
       <section>
         <h2>1. แอปนี้คืออะไร</h2>
         <p>
-          Tookbaht เป็นเครื่องมือช่วยบันทึกรายรับ รายจ่าย การโอน subscriptions และเป้าหมายการเงินส่วนตัว
-          แอปไม่ได้เชื่อมต่อกับธนาคาร ไม่ได้โอนหรือถือเงินแทนคุณ ตัวเลขทั้งหมดมาจากข้อมูลที่คุณบันทึกเอง
+          Newfeat เป็นเครื่องมือช่วยบันทึกรายรับ รายจ่าย การโอน subscriptions และเป้าหมายการเงินส่วนตัว
+          แอปไม่ได้เชื่อมต่อกับธนาคาร ไม่ได้โอนหรือถือเงินแทนคุณ ตัวเลขทั้งหมดมาจากข้อมูลที่คุณบันทึกเอง Newfeat
+          คือบริการเดิมที่เคยชื่อ ทุกบาท (Tookbaht) บัญชีและข้อมูลของคุณยังอยู่ครบเหมือนเดิม
         </p>
       </section>
 
@@ -120,7 +121,7 @@ function TermsEn() {
     <>
       <section>
         <p>
-          By signing in to and using Tookbaht (&quot;the app&quot;), you agree to these terms. If you don&apos;t agree,
+          By signing in to and using Newfeat (&quot;the app&quot;), you agree to these terms. If you don&apos;t agree,
           please stop using the app.
         </p>
       </section>
@@ -128,8 +129,9 @@ function TermsEn() {
       <section>
         <h2>1. What the app is</h2>
         <p>
-          Tookbaht helps you record income, expenses, transfers, subscriptions and personal money goals. It doesn&apos;t
-          connect to banks and never moves or holds money for you. Every number comes from what you enter.
+          Newfeat helps you record income, expenses, transfers, subscriptions and personal money goals. It doesn&apos;t
+          connect to banks and never moves or holds money for you. Every number comes from what you enter. Newfeat is
+          the same service that used to be called Tookbaht; your account and data are unchanged.
         </p>
       </section>
 

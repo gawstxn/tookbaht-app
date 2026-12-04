@@ -91,6 +91,7 @@ describe("posting to Discord", () => {
   afterEach(() => vi.unstubAllEnvs())
 
   it("only posts to a Discord webhook, one per channel", () => {
+    vi.stubEnv("DISCORD_WEBHOOK_URL", "")
     vi.stubEnv("DISCORD_FEEDBACK_WEBHOOK_URL", "")
     expect([webhookSet("feedback"), webhookUrl("feedback")]).toEqual([false, null])
     vi.stubEnv("DISCORD_FEEDBACK_WEBHOOK_URL", "https://example.com/api/webhooks/123/abc")
@@ -104,6 +105,29 @@ describe("posting to Discord", () => {
     expect(webhookUrl("alerts")).toBeNull()
     vi.stubEnv("DISCORD_ALERTS_WEBHOOK_URL", "https://discord.com/api/webhooks/987/xyz")
     expect(webhookUrl("alerts")).toBe("https://discord.com/api/webhooks/987/xyz")
+  })
+
+  it("uses the one shared webhook for every channel, falling back to the old ones", () => {
+    const shared = "https://discord.com/api/webhooks/111/shared"
+    vi.stubEnv("DISCORD_FEEDBACK_WEBHOOK_URL", "")
+    vi.stubEnv("DISCORD_ALERTS_WEBHOOK_URL", "")
+    vi.stubEnv("DISCORD_ERRORS_WEBHOOK_URL", "")
+    vi.stubEnv("DISCORD_WEBHOOK_URL", shared)
+    expect((["feedback", "alerts", "errors"] as const).map(webhookUrl)).toEqual([shared, shared, shared])
+    expect(webhookSet("errors")).toBe(true)
+    vi.stubEnv("DISCORD_WEBHOOK_URL", "")
+    vi.stubEnv("DISCORD_ALERTS_WEBHOOK_URL", "https://discord.com/api/webhooks/987/xyz")
+    expect(webhookUrl("alerts")).toBe("https://discord.com/api/webhooks/987/xyz")
+    expect(webhookUrl("feedback")).toBeNull()
+    vi.stubEnv("DISCORD_FEEDBACK_WEBHOOK_URL", "https://discord.com/api/webhooks/222/old")
+    vi.stubEnv("DISCORD_WEBHOOK_URL", shared)
+    expect(webhookUrl("feedback")).toBe(shared)
+  })
+
+  it("names the sender by channel", () => {
+    expect(discordMessage("feedback", []).username).toBe("Newfeat · ฟีดแบค")
+    expect(discordMessage("alerts", []).username).toBe("Newfeat · แจ้งเตือน")
+    expect(discordMessage("errors", []).username).toBe("Newfeat · Error")
   })
 
   it("a report says who sent it, quotes the message and names where it came from", () => {
@@ -123,6 +147,7 @@ describe("posting to Discord", () => {
     expect(embed.footer).toEqual({ text: "/add · v1.44.0 (abc1234) · iPhone · Safari" })
     expect(embed.fields).toBeUndefined()
     expect(embed.timestamp).toBe(new Date(NOW).toISOString())
+    expect(embed.color).toBe(0x6940ed)
   })
 
   it("nothing a user typed can ping or look like a mention", () => {
@@ -133,7 +158,7 @@ describe("posting to Discord", () => {
       appVersion: "",
       userAgent: "",
     })
-    expect(discordMessage([embed]).allowed_mentions).toEqual({ parse: [] })
+    expect(discordMessage("feedback", [embed]).allowed_mentions).toEqual({ parse: [] })
     expect(JSON.stringify(embed)).not.toMatch(/@(everyone|here)/)
     expect(embed.description).toContain("ดูหน่อย")
     // Nothing known about where it came from: no empty footer (Discord refuses empty text).

@@ -265,9 +265,9 @@ function GoalsStep({ name, onNext }: { name?: string; onNext: () => void }) {
       ) : null}
       {income > 0 && expense > 0 ? (
         <div className="flex items-center gap-2.5 rounded-2xl bg-hero px-4 py-3.5 text-[13px] text-on-hero">
-          <span className="h-2 w-2 shrink-0 rounded-full bg-lime" />
+          <span className="h-2 w-2 shrink-0 rounded-full bg-accent-on-hero" />
           <span className="grow">{tr("goals.saving")}</span>
-          <span className="font-mono text-[15px] font-semibold text-lime">
+          <span className="font-mono text-[15px] font-semibold text-accent-on-hero">
             {left < 0 ? "−" : ""}
             {baht(Math.abs(left))} {tr("common.perMonth")}
           </span>

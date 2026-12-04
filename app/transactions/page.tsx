@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useMemo, useRef, useState } from "react"
-import { TabScreen, TxRow } from "@/components/app"
+import { PushScreen, TxRow } from "@/components/app"
 import { TxDetailSheet } from "@/components/TxDetailSheet"
 import { DateSheet, MonthSwitcher } from "@/components/pickers"
 import { Icon } from "@/components/ui/Icon"
@@ -13,14 +13,15 @@ import {
   PickerRow,
   PrimaryButton,
   SecondaryButton,
+  PushHeader,
   Sheet,
-  TabHeader,
 } from "@/components/ui/primitives"
 import { categoryLabel, expenseCategories, incomeCategories } from "@/lib/constants"
 import { baht, baht2, dayHeading, shortDate, todayISO } from "@/lib/format"
 import { filterTransactions, monthTransactions, summarize, type TxFilter } from "@/lib/selectors"
 import { useTranslation } from "react-i18next"
 import { txTitle } from "@/lib/txTitle"
+import { useGoBack } from "@/lib/nav"
 import { useStore, useViewPeriod } from "@/lib/store"
 import { knownTags } from "@/lib/tags"
 import type { Transaction, TxType } from "@/lib/types"
@@ -34,6 +35,7 @@ export default function TransactionsPage() {
   const transactions = useStore((s) => s.transactions)
   const accounts = useStore((s) => s.accounts)
   const period = useViewPeriod()
+  const goBack = useGoBack("/features")
   const { t: tr } = useTranslation()
   const [filter, setFilter] = useState<Filter>("all")
   const [query, setQuery] = useState("")
@@ -97,24 +99,11 @@ export default function TransactionsPage() {
   }, [shown, groups])
 
   return (
-    <TabScreen>
-      <TabHeader
+    <PushScreen>
+      <PushHeader
         title={tr("tx.title")}
-        subtitle={
-          ranged ? (
-            <button
-              type="button"
-              onClick={() => setFilterSheet(true)}
-              className="flex min-h-6 items-center gap-1 text-[13px] text-muted"
-            >
-              {rangeLabel(scope, tr("tx.anyDate"))}
-              <Icon name="chevronDown" size={14} strokeWidth={2} />
-            </button>
-          ) : (
-            <MonthSwitcher />
-          )
-        }
-        actions={
+        onBack={goBack}
+        action={
           <>
             <span className="relative">
               <IconButton icon="sliders" label={tr("tx.filters")} onClick={() => setFilterSheet(true)} />
@@ -137,6 +126,20 @@ export default function TransactionsPage() {
           </>
         }
       />
+      <div className="-mt-2 flex justify-center text-[13px] text-muted">
+        {ranged ? (
+          <button
+            type="button"
+            onClick={() => setFilterSheet(true)}
+            className="flex min-h-6 items-center gap-1 text-[13px] text-muted"
+          >
+            {rangeLabel(scope, tr("tx.anyDate"))}
+            <Icon name="chevronDown" size={14} strokeWidth={2} />
+          </button>
+        ) : (
+          <MonthSwitcher />
+        )}
+      </div>
 
       {active.length || ranged ? (
         <div className="flex flex-wrap gap-1.5">
@@ -217,7 +220,7 @@ export default function TransactionsPage() {
       <FilterSheet open={filterSheet} value={scope} onClose={() => setFilterSheet(false)} onApply={setScope} />
 
       <TxDetailSheet tx={selected} onClose={() => setSelected(null)} />
-    </TabScreen>
+    </PushScreen>
   )
 }
 

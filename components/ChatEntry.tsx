@@ -176,7 +176,7 @@ export function ChatEntry({
           <div className="m-auto flex flex-col items-center gap-3 py-4 text-center">
             <span
               aria-hidden="true"
-              className="flex h-12 w-12 items-center justify-center rounded-full bg-lime-tint text-lime-ink"
+              className="flex h-12 w-12 items-center justify-center rounded-full bg-accent-tint text-accent-ink"
             >
               <Icon name="message" size={22} strokeWidth={2} />
             </span>
@@ -267,7 +267,7 @@ export function ChatEntry({
           onPointerDown={(e) => e.preventDefault()}
           className={cx(
             "flex h-12 w-12 shrink-0 items-center justify-center rounded-full",
-            text.trim() ? "bg-lime text-on-lime" : "bg-chip text-muted",
+            text.trim() ? "bg-accent text-on-accent" : "bg-chip text-muted",
           )}
         >
           <Icon name="send" size={20} strokeWidth={2.4} />

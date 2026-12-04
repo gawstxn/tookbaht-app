@@ -13,18 +13,19 @@ export interface BackupData {
 }
 
 export interface BackupFile extends BackupData {
-  app: typeof BACKUP_APP
+  app: (typeof BACKUP_APPS)[number]
   version: number
   exportedAt: string
 }
 
-const BACKUP_APP = "tookbaht"
+/** Written as the first; the app was called Tookbaht before 2.0.0 and those files still restore. */
+const BACKUP_APPS = ["newfeat", "tookbaht"] as const
 /** Bump when the file shape changes; older files must keep restoring. */
 export const BACKUP_VERSION = 1
 
 export function makeBackup(data: BackupData, now = new Date()): BackupFile {
   return {
-    app: BACKUP_APP,
+    app: BACKUP_APPS[0],
     version: BACKUP_VERSION,
     exportedAt: now.toISOString(),
     accounts: data.accounts,
@@ -37,7 +38,7 @@ export function makeBackup(data: BackupData, now = new Date()): BackupFile {
   }
 }
 
-/** Why a file can't be restored: not JSON, not a Tookbaht backup, from a newer app, or damaged rows. */
+/** Why a file can't be restored: not JSON, not a backup of this app, from a newer app, or damaged rows. */
 export type BackupProblem = "json" | "format" | "newer" | "damaged"
 export class BackupError extends Error {
   constructor(readonly problem: BackupProblem) {
@@ -89,7 +90,7 @@ export function parseBackup(text: string): BackupData {
   } catch {
     throw new BackupError("json")
   }
-  if (raw?.app !== BACKUP_APP || typeof raw.version !== "number") throw new BackupError("format")
+  if (!BACKUP_APPS.includes(raw?.app as never) || typeof raw.version !== "number") throw new BackupError("format")
   if (raw.version > BACKUP_VERSION) throw new BackupError("newer")
   const { accounts, transactions, subscriptions } = raw
   if (
@@ -127,7 +128,7 @@ export function parseBackup(text: string): BackupData {
   }
 }
 
-/** "tookbaht-backup-2026-09-25.json" */
+/** "newfeat-backup-2026-09-25.json" */
 export function backupFileName(now = new Date()) {
-  return `tookbaht-backup-${now.toISOString().slice(0, 10)}.json`
+  return `newfeat-backup-${now.toISOString().slice(0, 10)}.json`
 }

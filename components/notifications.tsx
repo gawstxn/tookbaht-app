@@ -45,13 +45,13 @@ export function useNotifications() {
 }
 
 export const NOTIF_STYLE: Record<NotifKind, { icon: IconName; bg: string; fg: string }> = {
-  due: { icon: "repeat", bg: "var(--color-lime-tint)", fg: "var(--color-lime-ink)" },
+  due: { icon: "repeat", bg: "var(--color-accent-tint)", fg: "var(--color-accent-ink)" },
   over: { icon: "alert", bg: "var(--color-expense-tint)", fg: "var(--color-danger)" },
   near: { icon: "gauge", bg: "var(--color-warn-tint)", fg: "var(--color-warn-ink)" },
   autolog: { icon: "check", bg: "var(--color-transfer-tint)", fg: "var(--color-transfer)" },
   income: { icon: "target", bg: "var(--color-income-tint)", fg: "var(--color-income)" },
   weekly: { icon: "chart", bg: "var(--color-chip)", fg: "var(--color-ink)" },
-  summary: { icon: "chart", bg: "var(--color-lime-tint)", fg: "var(--color-lime-ink)" },
+  summary: { icon: "chart", bg: "var(--color-accent-tint)", fg: "var(--color-accent-ink)" },
   price: { icon: "tag", bg: "var(--color-warn-tint)", fg: "var(--color-warn-ink)" },
   renew: { icon: "calendar", bg: "var(--color-warn-tint)", fg: "var(--color-warn-ink)" },
 }

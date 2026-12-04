@@ -50,7 +50,7 @@ export function InstallPrompt({ variant = "button" }: { variant?: "button" | "ro
           >
             <span
               aria-hidden="true"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-lime-tint text-lime-ink"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent-tint text-accent-ink"
             >
               <Icon name="addSquare" size={18} strokeWidth={2} />
             </span>

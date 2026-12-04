@@ -111,7 +111,12 @@ describe("backup files", () => {
   })
 
   it("names the file by date", () => {
-    expect(backupFileName(new Date("2026-09-25T10:00:00Z"))).toBe("tookbaht-backup-2026-09-25.json")
+    expect(backupFileName(new Date("2026-09-25T10:00:00Z"))).toBe("newfeat-backup-2026-09-25.json")
+  })
+
+  it("writes Newfeat backups and still restores Tookbaht ones", () => {
+    expect(makeBackup(data).app).toBe("newfeat")
+    expect(parseBackup(file({ app: "tookbaht" })).accounts).toEqual(data.accounts)
   })
 
   it("fills fields added after older backups were made", () => {
@@ -125,7 +130,7 @@ describe("backup files", () => {
     expect(parsed.subscriptions[0]).toMatchObject({ currency: "THB", kind: "subscription", entryType: "out" })
   })
 
-  it("rejects files that aren't Tookbaht backups", () => {
+  it("rejects files that aren't backups of this app", () => {
     expect(problem("not json")).toBe("json")
     expect(problem(JSON.stringify({ accounts: [] }))).toBe("format")
     expect(problem(file({ app: "other" }))).toBe("format")

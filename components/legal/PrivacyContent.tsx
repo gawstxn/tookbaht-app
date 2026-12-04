@@ -14,8 +14,9 @@ function PrivacyTh() {
     <>
       <section>
         <p>
-          Tookbaht (&quot;แอป&quot;) เป็นแอปบันทึกรายรับรายจ่ายส่วนตัว นโยบายนี้อธิบายว่าเราเก็บข้อมูลอะไร ใช้ทำอะไร
-          เก็บไว้ที่ไหน และคุณมีสิทธิ์อะไรบ้างตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA)
+          Newfeat (&quot;แอป&quot; ชื่อเดิม ทุกบาท) เป็นแอปบันทึกรายรับรายจ่ายส่วนตัว
+          นโยบายนี้อธิบายว่าเราเก็บข้อมูลอะไร ใช้ทำอะไร เก็บไว้ที่ไหน
+          และคุณมีสิทธิ์อะไรบ้างตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA)
         </p>
       </section>
 
@@ -38,7 +39,7 @@ function PrivacyTh() {
             ใช้เพื่อจดการยืม-คืนเท่านั้น เราไม่ติดต่อหรือส่งอะไรถึงคนเหล่านั้น แนะนำให้ใส่แค่ชื่อเล่นที่คุณจำได้
           </li>
           <li>
-            <b>ข้อความแจ้งปัญหา</b> — ถ้าคุณส่งจากหน้าโปรไฟล์ เราเก็บข้อความ เวอร์ชันแอป หน้าที่เปิดล่าสุด
+            <b>ข้อความแจ้งปัญหา</b> — ถ้าคุณส่งจากแท็บฉัน เราเก็บข้อความ เวอร์ชันแอป หน้าที่เปิดล่าสุด
             และชื่อรุ่นเบราว์เซอร์
           </li>
           <li>
@@ -49,7 +50,7 @@ function PrivacyTh() {
           </li>
           <li>
             <b>การตั้งค่าในแอป</b> — เช่น สถานะการอ่านการแจ้งเตือน เขตเวลาที่ใช้คำนวณวันตัดบัญชี หมวดหมู่ที่คุณสร้างเอง
-            รายการที่คุณบอกว่าไม่ใช่บิลรายเดือน และรอบบิลที่คุณกดข้าม
+            รายการที่คุณบอกว่าไม่ใช่บิลรายเดือน รอบบิลที่คุณกดข้าม และฟีเจอร์ที่คุณเลือกเป็นทางลัดบนหน้าหลัก
           </li>
           <li>
             <b>พร้อมเพย์ของคุณ</b> — ถ้าคุณตั้งไว้ เราเก็บเบอร์มือถือ เลขบัตรประชาชน หรือเลข e-Wallet ที่คุณใส่
@@ -135,7 +136,7 @@ function PrivacyTh() {
         <h2>4. คุกกี้และข้อมูลในเครื่อง</h2>
         <p>
           แอปใช้คุกกี้เฉพาะที่จำเป็นสำหรับการเข้าสู่ระบบ เก็บไฟล์ของแอปไว้ในเครื่องเพื่อให้เปิดได้เร็วและแสดงหน้าออฟไลน์
-          และเก็บการตั้งค่าเฉพาะเครื่องไว้ในเบราว์เซอร์ ได้แก่ ธีม ภาษา ล็อกแอป และการซ่อนยอดเงิน
+          และเก็บการตั้งค่าเฉพาะเครื่องไว้ในเบราว์เซอร์ ได้แก่ ธีม สีหลัก ภาษา ล็อกแอป และการซ่อนยอดเงิน
           ไม่มีคุกกี้โฆษณาหรือคุกกี้ติดตาม เพื่อให้เปิดแอปและจดรายการได้ตอนไม่มีอินเทอร์เน็ต
           แอปเก็บสำเนาข้อมูลของคุณล่าสุด และรายการที่จดตอนออฟไลน์ซึ่งรอส่งขึ้นเซิร์ฟเวอร์ ไว้ในเบราว์เซอร์ของอุปกรณ์นั้น
           รวมถึงการหารทริปที่ยังไม่ได้บันทึก (ชื่อเพื่อนและบิลที่เพื่อนจ่าย)
@@ -198,9 +199,9 @@ function PrivacyEn() {
     <>
       <section>
         <p>
-          Tookbaht (&quot;the app&quot;) is a personal income and expense tracker. This policy explains what we collect,
-          what we use it for, where it is stored, and your rights under Thailand&apos;s Personal Data Protection Act
-          B.E. 2562 (PDPA).
+          Newfeat (&quot;the app&quot;, formerly Tookbaht) is a personal income and expense tracker. This policy
+          explains what we collect, what we use it for, where it is stored, and your rights under Thailand&apos;s
+          Personal Data Protection Act B.E. 2562 (PDPA).
         </p>
       </section>
 
@@ -225,8 +226,8 @@ function PrivacyEn() {
             recognise.
           </li>
           <li>
-            <b>Problem reports</b> — if you send one from Profile, the message, app version, last screen you opened and
-            your browser version.
+            <b>Problem reports</b> — if you send one from the Me tab, the message, app version, last screen you opened
+            and your browser version.
           </li>
           <li>
             <b>App errors</b> — when the app fails on your device it sends us the error message, where in the code it
@@ -237,7 +238,8 @@ function PrivacyEn() {
           </li>
           <li>
             <b>App settings</b> — such as notification read state, language, the time zone used for billing dates,
-            categories you create, suggestions you marked as not a monthly bill, and bill rounds you skipped.
+            categories you create, suggestions you marked as not a monthly bill, bill rounds you skipped, and the
+            features you pick as shortcuts on Home.
           </li>
           <li>
             <b>Your PromptPay ID</b> — if you set one, the mobile number, national ID or e-wallet ID you enter, used
@@ -328,13 +330,13 @@ function PrivacyEn() {
         <h2>4. Cookies and on-device storage</h2>
         <p>
           The app only uses cookies needed to keep you signed in, stores its own files on your device so it opens
-          quickly and can show an offline screen, and keeps per-device settings (theme, language, the app lock and
-          hiding amounts) in the browser. There are no advertising or tracking cookies. So the app opens and you can log
-          entries without a connection, it also keeps a copy of your latest data, and entries made offline that are
-          waiting to be sent, in that device&apos;s browser, along with any trip split you haven&apos;t saved yet
-          (friends&apos; names and the bills they paid) and the lines you typed in chat entry that day (kept until the
-          day ends). All of this is removed when you sign out. Slip photos used with &quot;Read a slip&quot; are read on
-          your device only; they are never uploaded or kept.
+          quickly and can show an offline screen, and keeps per-device settings (theme, accent colour, language, the app
+          lock and hiding amounts) in the browser. There are no advertising or tracking cookies. So the app opens and
+          you can log entries without a connection, it also keeps a copy of your latest data, and entries made offline
+          that are waiting to be sent, in that device&apos;s browser, along with any trip split you haven&apos;t saved
+          yet (friends&apos; names and the bills they paid) and the lines you typed in chat entry that day (kept until
+          the day ends). All of this is removed when you sign out. Slip photos used with &quot;Read a slip&quot; are
+          read on your device only; they are never uploaded or kept.
         </p>
       </section>
 

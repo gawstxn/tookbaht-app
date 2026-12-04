@@ -44,12 +44,9 @@ export default function LoginPage() {
     <main className="flex min-h-dvh flex-col gap-6 px-6 pt-[calc(24px+env(safe-area-inset-top)+var(--standalone-top,0px))] pb-[calc(36px+env(safe-area-inset-bottom))]">
       <section className="flex grow flex-col justify-between gap-8 rounded-[28px] bg-hero px-6 py-7 text-on-hero shadow-hero">
         <div className="flex items-start justify-between">
-          <span
-            aria-hidden="true"
-            className="flex h-[52px] w-[52px] items-center justify-center rounded-2xl bg-lime font-mono text-[26px] font-semibold text-on-lime"
-          >
-            ฿
-          </span>
+          {/* Explicit size: iOS sizes an image box from the picture otherwise. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo.svg" alt="" width={52} height={52} className="h-[52px] w-[52px] shrink-0 rounded-2xl" />
           <button
             type="button"
             onClick={() => applyLang(currentLang() === "th" ? "en" : "th")}
@@ -70,7 +67,7 @@ export default function LoginPage() {
               ฿21,930<span className="text-[15px] text-on-ink-faint">.00</span>
             </span>
             <div className="h-1 overflow-hidden rounded-full bg-ink-3">
-              <div className="h-1 w-[55%] rounded-full bg-lime" />
+              <div className="h-1 w-[55%] rounded-full bg-accent-on-hero" />
             </div>
           </div>
           <div className="grid grid-cols-2 gap-2.5">
@@ -84,10 +81,10 @@ export default function LoginPage() {
             <div className="flex flex-col justify-center gap-1.5 rounded-2xl bg-ink-2 px-3.5 py-3">
               <span className="flex justify-between text-[11px] text-on-ink-muted">
                 {tr("login.sampleGoal")}
-                <span className="font-semibold text-lime">97%</span>
+                <span className="font-semibold text-accent-on-hero">97%</span>
               </span>
               <div className="h-1 overflow-hidden rounded-full bg-ink-3">
-                <div className="h-1 w-[97%] rounded-full bg-lime" />
+                <div className="h-1 w-[97%] rounded-full bg-accent-on-hero" />
               </div>
             </div>
           </div>
@@ -95,9 +92,9 @@ export default function LoginPage() {
 
         <div className="flex flex-col gap-2">
           <h1 className="font-serif text-[34px] leading-[1.25] font-bold">
-            Tookbaht
+            Newfeat
             <br />
-            <span className="text-lime">{tr("login.tagline")}</span>
+            <span className="text-accent-on-hero">{tr("login.tagline")}</span>
           </h1>
           <p className="text-sm text-on-ink-muted">{tr("login.lead")}</p>
         </div>
