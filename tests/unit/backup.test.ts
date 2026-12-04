@@ -59,19 +59,6 @@ const data: BackupData = {
       tone: "#33558f",
     },
   ],
-  wishes: [
-    {
-      id: "w1",
-      name: "หูฟัง",
-      price: 3990,
-      note: "",
-      decideOn: "2026-10-06",
-      status: "skipped",
-      decidedOn: "2026-10-06",
-      transactionId: null,
-      createdAt: 5,
-    },
-  ],
   goals: { incomeTarget: 50000, expenseBudget: 30000, categoryBudgets: { food: 8000 }, alertAt80: true },
   settings: { faceLock: false },
 }
@@ -94,16 +81,33 @@ describe("backup files", () => {
     const old = JSON.parse(file())
     delete old.ious
     delete old.savingsGoals
-    delete old.wishes
-    expect(parseBackup(JSON.stringify(old))).toMatchObject({ ious: [], savingsGoals: [], wishes: [] })
+    expect(parseBackup(JSON.stringify(old))).toMatchObject({ ious: [], savingsGoals: [] })
   })
 
   it("rejects a damaged debt or goal", () => {
     expect(problem(file({ ious: [{ id: "i", person: "", amount: 1, date: "2026-09-02" }] }))).toBe("damaged")
     expect(problem(file({ savingsGoals: [{ id: "g", name: "x", target: 0, saved: 0 }] }))).toBe("damaged")
-    expect(problem(file({ wishes: [{ id: "w", name: "x", price: 1, status: "maybe", decideOn: "2026-10-06" }] }))).toBe(
-      "damaged",
-    )
+  })
+
+  it("restores an old backup that still has a wishlist, skipping it", () => {
+    const wish = { id: "w1", name: "x", price: 100, status: "waiting", decideOn: "2026-10-06" }
+    for (const wishes of [[wish], "garbage"]) {
+      const result = parseBackup(file({ wishes }))
+      expect("wishes" in result).toBe(false)
+      expect(result.accounts).toEqual(data.accounts)
+    }
+  })
+
+  it("drops settings of removed features from an old backup", () => {
+    const settings = {
+      faceLock: true,
+      noSpend: [{ d: "2026-10-01", at: "2026-10-01" }],
+      streak: { n: 3, last: "2026-10-01", left: 1 },
+      streakMilestone: 7,
+      perfectWeek: "2026-09-27",
+      tripCurrencies: { japan: "JPY" },
+    }
+    expect(parseBackup(file({ settings })).settings).toEqual({ faceLock: true })
   })
 
   it("names the file by date", () => {

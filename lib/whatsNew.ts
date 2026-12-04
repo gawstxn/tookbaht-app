@@ -35,7 +35,6 @@ export const RELEASES: { version: string; items: { key: string; icon: IconName }
     ],
   },
   { version: "1.27.0", items: [{ key: "tax", icon: "percent" }] },
-  { version: "1.26.0", items: [{ key: "wishlist", icon: "bag" }] },
   { version: "1.25.0", items: [{ key: "outlook", icon: "calendar" }] },
   { version: "1.24.0", items: [{ key: "sharedSubs", icon: "users" }] },
   { version: "1.23.0", items: [{ key: "promptpaySafe", icon: "lock" }] },

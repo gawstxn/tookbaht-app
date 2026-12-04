@@ -67,7 +67,6 @@ const TABLES: Record<string, string> = {
   subscriptions: th.admin.rowsSchedules,
   ious: th.ious.title,
   savings_goals: th.savings.title,
-  wishes: th.wish.title,
   feedback: th.admin.feedback,
 }
 const ROUTES: Record<string, string> = { reminders: "แจ้งเตือนตอนเช้า", evening: "แจ้งเตือนตอนค่ำ" }

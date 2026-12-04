@@ -31,7 +31,6 @@ export default function ProfilePage() {
   const subscriptions = useStore((s) => s.subscriptions)
   const ious = useStore((s) => s.ious)
   const savingsGoals = useStore((s) => s.savingsGoals)
-  const wishes = useStore((s) => s.wishes)
   const goals = useStore((s) => s.goals)
   const settings = useStore((s) => s.settings)
   const usdRate = useStore((s) => s.usdRate)
@@ -42,7 +41,6 @@ export default function ProfilePage() {
   const owedCount = useMemo(() => debtsByPerson(ious).length, [ious])
   const cashFlows = useCashFlow()
   const cashShort = useMemo(() => firstShortfall(cashFlows), [cashFlows])
-  const waitingWishes = wishes.filter((w) => w.status === "waiting").length
   const myCategories = (settings.customCategories ?? []).filter((c) => !c.hidden).length
   const { t: tr } = useTranslation()
   const [sheet, setSheet] = useState<
@@ -112,7 +110,7 @@ export default function ProfilePage() {
   }
 
   const exportBackup = () => {
-    const file = makeBackup({ accounts, transactions, subscriptions, ious, savingsGoals, wishes, goals, settings })
+    const file = makeBackup({ accounts, transactions, subscriptions, ious, savingsGoals, goals, settings })
     download(new Blob([JSON.stringify(file, null, 1)], { type: "application/json" }), backupFileName())
   }
 
@@ -143,7 +141,6 @@ export default function ProfilePage() {
           subscriptions: subscriptions.map((s) => s.id),
           ious: ious.map((i) => i.id),
           savingsGoals: savingsGoals.map((g) => g.id),
-          wishes: wishes.map((w) => w.id),
         },
       )
       await load(userId)
@@ -215,11 +212,6 @@ export default function ProfilePage() {
           label={tr("ious.title")}
           value={owedCount ? tr("ious.people", { count: owedCount }) : undefined}
           onClick={() => router.push("/ious")}
-        />
-        <NavRow
-          label={tr("wish.title")}
-          value={waitingWishes ? tr("wish.waitingCount", { count: waitingWishes }) : undefined}
-          onClick={() => router.push("/wishlist")}
         />
         <NavRow
           label={tr("savings.title")}

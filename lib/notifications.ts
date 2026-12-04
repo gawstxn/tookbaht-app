@@ -7,10 +7,10 @@ import { formatMoney } from "./fx"
 import { renewalNoticeDay, renewalNotifId, upcomingRenewals } from "./renewals"
 import { t } from "./i18n"
 import { REPAY_CATEGORY, accountDue, daysLeftInMonth, monthTransactions, nextCharge, summarize } from "./selectors"
-import type { Account, Goals, Settings, Subscription, Transaction, Wish } from "./types"
+import type { Account, Goals, Settings, Subscription, Transaction } from "./types"
 
 export type NotifKind =
-  "due" | "over" | "near" | "autolog" | "income" | "weekly" | "summary" | "price" | "wish" | "renew"
+  "due" | "over" | "near" | "autolog" | "income" | "weekly" | "summary" | "price" | "renew"
 
 export interface AppNotification {
   id: string
@@ -51,13 +51,12 @@ export function buildNotifications(input: {
   goals: Goals
   today: string
   now: number
-  wishes?: Wish[]
   /** First day of the user's month (settings.cycleStartDay). */
   startDay?: number
   /** Rounds of changing bills the user skipped (settings.billSkipped). */
   billSkipped?: string[]
 }): AppNotification[] {
-  const { accounts, transactions, subscriptions, goals, today, now, wishes = [], startDay = 1, billSkipped } = input
+  const { accounts, transactions, subscriptions, goals, today, now, startDay = 1, billSkipped } = input
   // Bills of changing amount are paid by hand: they have their own reminder, and their entries aren't "auto-logged".
   const variable = new Set(subscriptions.filter((s) => s.variable).map((s) => s.id))
   const accName = (id?: string) => accounts.find((a) => a.id === id)?.name ?? ""
@@ -214,19 +213,6 @@ export function buildNotifications(input: {
       title: t("notif.priceUp", { name: s.name }),
       body: t("notif.priceUpBody", { from: money(price(prev), currency), to: money(price(last), currency) }),
       href: `/subscriptions/${s.id}`,
-    })
-  }
-
-  // A wish reached its day to decide (09:00 that day).
-  for (const w of wishes) {
-    if (w.status !== "waiting" || w.decideOn > today) continue
-    out.push({
-      id: `wish:${w.id}:${w.decideOn}`,
-      kind: "wish",
-      at: at(w.decideOn, 9),
-      title: t("notif.wishReady", { name: w.name }),
-      body: t("notif.wishReadyBody", { amount: baht(w.price) }),
-      href: "/wishlist",
     })
   }
 

@@ -77,7 +77,6 @@ describe.sequential("admin role", () => {
       subscriptions: 0,
       ious: 1,
       savings_goals: 0,
-      wishes: 0,
       entries: 2,
       entries_day: 2,
       entries_week: 2,
@@ -87,6 +86,8 @@ describe.sequential("admin role", () => {
     }))
       expect(Number(d[key]), key).toBe(n)
     expect(Number(d.data_bytes)).toBeGreaterThan(100)
+    expect("wishes" in d).toBe(false)
+    expect(await t.rows(`select to_regclass('public.wishes') as t`)).toEqual([{ t: null }])
     expect(JSON.stringify(d)).not.toMatch(/secret|0812345678|"en"|Bangkok/)
     // Entries from days ago aren't in the last 24 hours.
     await t.db.exec(`update public.transactions set created_at = now() - interval '3 days' where user_id = '${USER}'`)

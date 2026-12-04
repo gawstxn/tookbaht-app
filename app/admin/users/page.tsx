@@ -279,7 +279,6 @@ export default function AdminUsersPage() {
                     <CapRow label={t("admin.rowsSchedules")} n={info.subscriptions} cap={ROW_CAPS.subscriptions} />
                     <CapRow label={t("ious.title")} n={info.ious} cap={ROW_CAPS.ious} />
                     <CapRow label={t("savings.title")} n={info.savingsGoals} cap={ROW_CAPS.savingsGoals} />
-                    <CapRow label={t("wish.title")} n={info.wishes} cap={ROW_CAPS.wishes} />
                     <CapRow label={t("admin.feedback")} n={info.feedback} cap={ROW_CAPS.feedback} />
                     <InfoRow label={t("admin.feedbackDay")} value={info.feedbackDay.toLocaleString("en-US")} />
                     <InfoRow label={t("admin.dataSize")} value={dataSize(info.dataBytes)} />
