@@ -92,13 +92,13 @@ export default function OverviewPage() {
           <GoalTile
             label={tr("type.in")}
             icon="in"
-            iconColor="var(--color-lime)"
+            iconColor="var(--color-accent-on-hero)"
             amount={`+${baht(sum.income)}`}
             pct={incomePct}
             target={
               goals.incomeTarget ? tr("overview.target", { amount: baht(goals.incomeTarget) }) : tr("overview.noTarget")
             }
-            barColor="var(--color-lime)"
+            barColor="var(--color-accent-on-hero)"
           />
           <GoalTile
             label={tr("type.out")}
@@ -119,7 +119,7 @@ export default function OverviewPage() {
           className="-mt-1 flex min-h-9 items-center justify-between border-t border-ink-line pt-2.5 text-xs text-on-ink-muted"
         >
           <span>{tr("overview.moved", { amount: baht(sum.moved) })}</span>
-          <span className="flex items-center gap-0.5 font-semibold text-lime">
+          <span className="flex items-center gap-0.5 font-semibold text-accent-on-hero">
             {tr("overview.seeGoals")}
             <Icon name="chevronRight" size={14} strokeWidth={2.2} />
           </span>
@@ -223,7 +223,9 @@ export default function OverviewPage() {
                   )}
                   <span
                     className="rounded-full bg-chip px-2 py-px text-[11px] font-semibold whitespace-nowrap"
-                    style={days <= 7 ? { background: "var(--color-lime)", color: "var(--color-on-lime)" } : undefined}
+                    style={
+                      days <= 7 ? { background: "var(--color-accent)", color: "var(--color-on-accent)" } : undefined
+                    }
                   >
                     {days <= 0 ? tr("common.today") : tr("common.days", { count: days })}
                   </span>

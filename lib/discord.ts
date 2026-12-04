@@ -39,7 +39,7 @@ export interface DiscordEmbed {
   timestamp: string
 }
 
-/** The app's lime, as the bar down the side of a report. */
+/** The app's accent, as the bar down the side of a report. */
 const LIME = 0xc6f24e
 
 export const clip = (s: string, max: number) => (s.length > max ? `${s.slice(0, max - 1)}…` : s)

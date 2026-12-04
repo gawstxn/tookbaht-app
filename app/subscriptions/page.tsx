@@ -16,7 +16,13 @@ import { inTrial } from "@/lib/trial"
 import { useTranslation } from "react-i18next"
 import { useStore } from "@/lib/store"
 
-const SEG_COLORS = ["var(--color-lime)", "var(--color-peach)", "var(--color-on-ink-faint)", "#7fa98f", "#8fa3c9"]
+const SEG_COLORS = [
+  "var(--color-accent-on-hero)",
+  "var(--color-peach)",
+  "var(--color-on-ink-faint)",
+  "#7fa98f",
+  "#8fa3c9",
+]
 
 export default function SubscriptionsPage() {
   const subscriptions = useStore((s) => s.subscriptions)
@@ -94,13 +100,13 @@ export default function SubscriptionsPage() {
           </div>
         ) : null}
         <div className="-mt-1 flex min-h-9 items-center gap-2 border-t border-ink-line pt-2.5 text-xs text-on-ink-muted">
-          <Icon name="calendar" size={14} strokeWidth={2} className="text-lime" />
+          <Icon name="calendar" size={14} strokeWidth={2} className="text-accent-on-hero" />
           <span className="grow">{tr("subs.next7")}</span>
-          <span className="font-mono text-[13px] font-semibold text-lime">{baht(totals.next7)}</span>
+          <span className="font-mono text-[13px] font-semibold text-accent-on-hero">{baht(totals.next7)}</span>
         </div>
         {totals.count ? (
           <div className="-mt-2 flex min-h-9 items-center gap-2 text-xs text-on-ink-muted">
-            <Icon name="repeat" size={14} strokeWidth={2} className="text-lime" />
+            <Icon name="repeat" size={14} strokeWidth={2} className="text-accent-on-hero" />
             <span className="grow">{tr("subs.perYearAll")}</span>
             <span className="font-mono text-[13px] font-semibold">
               {baht(totals.perMonth * 12 + totals.perYearExtra)}
@@ -109,7 +115,7 @@ export default function SubscriptionsPage() {
         ) : null}
         {totals.trialCount ? (
           <div className="-mt-2 flex min-h-9 items-center gap-2 text-xs text-on-ink-muted">
-            <Icon name="gift" size={14} strokeWidth={2} className="text-lime" />
+            <Icon name="gift" size={14} strokeWidth={2} className="text-accent-on-hero" />
             <span className="grow">{tr("subs.trialsAfter", { count: totals.trialCount })}</span>
             <span className="font-mono text-[13px] font-semibold">
               +{baht(totals.trialPerMonth)}

@@ -87,7 +87,11 @@ export function Calendar({
               onClick={() => onChange(iso)}
               className={cx(
                 "h-10 rounded-full border font-mono text-sm font-semibold",
-                on ? "border-hero bg-hero text-lime dark:border-lime" : isToday ? "border-ink" : "border-transparent",
+                on
+                  ? "border-hero bg-hero text-accent-on-hero dark:border-accent-on-hero"
+                  : isToday
+                    ? "border-ink"
+                    : "border-transparent",
                 disabled && "text-switch-off",
               )}
             >
@@ -298,7 +302,7 @@ export function AccountSheet({
                 className="box-border h-[22px] w-[22px] shrink-0 rounded-full"
                 style={
                   on
-                    ? { border: "7px solid var(--color-ink)", background: "var(--color-lime)" }
+                    ? { border: "7px solid var(--color-ink)", background: "var(--color-accent)" }
                     : { border: "2px solid var(--color-switch-off)", background: "var(--color-card)" }
                 }
               />

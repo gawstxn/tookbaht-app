@@ -338,7 +338,7 @@ function OfflinePill() {
       className="pointer-events-none fixed inset-x-0 bottom-[calc(86px+env(safe-area-inset-bottom))] z-[55] mx-auto flex max-w-[430px] justify-center"
     >
       <span className="flex min-h-6 items-center gap-1.5 rounded-full bg-hero px-3 text-[11px] font-semibold text-on-hero shadow-hero">
-        <span className={cx("h-1.5 w-1.5 rounded-full", online ? "bg-lime" : "bg-peach")} />
+        <span className={cx("h-1.5 w-1.5 rounded-full", online ? "bg-accent-on-hero" : "bg-peach")} />
         {online ? text : `${t("offline.label")}${pending > 0 ? " · " + text : ""}`}
       </span>
     </div>
@@ -384,7 +384,9 @@ function ToastHost() {
           shown.tone === "error" ? "bg-danger text-white" : "bg-hero text-on-hero",
         )}
       >
-        {shown.tone === "ok" ? <Icon name="check" size={16} strokeWidth={2.4} className="shrink-0 text-lime" /> : null}
+        {shown.tone === "ok" ? (
+          <Icon name="check" size={16} strokeWidth={2.4} className="shrink-0 text-accent-on-hero" />
+        ) : null}
         <span className="grow">{shown.text}</span>
         {shown.action && !leaving ? (
           <button
@@ -393,7 +395,7 @@ function ToastHost() {
               shown.action!.run()
               dismiss()
             }}
-            className="min-h-9 shrink-0 rounded-xl px-3 font-semibold text-lime"
+            className="min-h-9 shrink-0 rounded-xl px-3 font-semibold text-accent-on-hero"
           >
             {shown.action.label}
           </button>

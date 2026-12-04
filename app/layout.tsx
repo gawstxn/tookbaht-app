@@ -11,6 +11,7 @@ import { AppShell } from "@/components/AppShell"
 import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister"
 import splashScreens from "@/lib/splash.json"
 import { LOCK_BOOT_SCRIPT } from "@/lib/appLock"
+import { ACCENT_BOOT_SCRIPT } from "@/lib/accent"
 import { THEME_BOOT_SCRIPT } from "@/lib/theme"
 import { INSTALL_BOOT_SCRIPT } from "@/lib/install"
 
@@ -58,7 +59,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="th" data-theme="light" className="h-full antialiased" suppressHydrationWarning>
       <head>
         <script
-          dangerouslySetInnerHTML={{ __html: `${THEME_BOOT_SCRIPT};${LOCK_BOOT_SCRIPT};${INSTALL_BOOT_SCRIPT}` }}
+          dangerouslySetInnerHTML={{
+            __html: `${THEME_BOOT_SCRIPT};${ACCENT_BOOT_SCRIPT};${LOCK_BOOT_SCRIPT};${INSTALL_BOOT_SCRIPT}`,
+          }}
         />
       </head>
       <body className="min-h-full">

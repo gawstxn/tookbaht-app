@@ -18,7 +18,16 @@
   --color-on-ink: #f3f0e8;
   --color-on-ink-muted: #b9bcb2;
   --color-on-ink-faint: #9a9d93;
-  --color-lime: #d4f06a;
+  /* Main colour (lib/accent.ts): purple by default, lime under [data-accent="lime"]. */
+  --color-accent: #6940ed;
+  --color-on-accent: #ffffff;
+  --color-accent-tint: #ece6fd;
+  --color-accent-ink: #5130c8;
+  /* The accent on the dark signature cards (hero, toast). */
+  --color-accent-on-hero: #b9a8ff;
+  /* The two choices as swatches in the picker; never change with theme or accent. */
+  --color-swatch-purple: #6940ed;
+  --color-swatch-lime: #d4f06a;
   --color-peach: #ffb38a;
   --color-income: #1b6b4a;
   --color-income-tint: #ddebdf;
@@ -33,13 +42,10 @@
      which flips to cream text/buttons in dark mode. */
   --color-hero: #1c1e1b;
   --color-on-hero: #f3f0e8;
-  --color-on-lime: #1c1e1b;
   --color-line-strong: #d0cbbf;
   --color-expense-line: #e8c3aa;
   --color-warn-tint: #f6ead0;
   --color-warn-ink: #9a6a12;
-  --color-lime-tint: #e9f3c7;
-  --color-lime-ink: #4d6b12;
   /* Chart series (validated for colour-vision deficiency against the card surface). */
   --color-chart-in: #178a58;
   --color-chart-out: #c4540f;
@@ -87,8 +93,9 @@
   --color-expense-line: #5a3522;
   --color-warn-tint: #3a2f15;
   --color-warn-ink: #e3ad4f;
-  --color-lime-tint: #2c3614;
-  --color-lime-ink: #c9e36a;
+  --color-accent: #7b57f5;
+  --color-accent-tint: #2a2348;
+  --color-accent-ink: #b9a8ff;
   --color-chart-in: #2f9e6a;
   --color-chart-out: #d9692c;
   --shadow-hero: 0 10px 24px rgba(0, 0, 0, 0.45);
@@ -98,6 +105,19 @@
   --color-glass-line: rgba(255, 255, 255, 0.08);
   --color-glass-pill: rgba(236, 232, 221, 0.1);
   --shadow-glass: 0 8px 28px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* The original lime, picked in Me → สีหลัก. */
+:root[data-accent="lime"] {
+  --color-accent: #d4f06a;
+  --color-on-accent: #1c1e1b;
+  --color-accent-tint: #e9f3c7;
+  --color-accent-ink: #4d6b12;
+  --color-accent-on-hero: #d4f06a;
+}
+:root[data-theme="dark"][data-accent="lime"] {
+  --color-accent-tint: #2c3614;
+  --color-accent-ink: #c9e36a;
 }
 
 /* ---------- floating tab bar (BottomNav in components/app.tsx) ---------- */

@@ -30,7 +30,7 @@ export function WhatsNew() {
           <li key={item.key} className="flex items-start gap-3">
             <span
               aria-hidden="true"
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-lime-tint text-lime-ink"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-tint text-accent-ink"
             >
               <Icon name={item.icon} size={18} strokeWidth={2} />
             </span>

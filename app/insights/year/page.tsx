@@ -47,7 +47,9 @@ export default function YearPage() {
                 {baht(Math.abs(y.net))}
               </span>
               {y.savingRate !== null && y.net > 0 ? (
-                <span className="text-xs text-lime">{t("year.rate", { pct: Math.round(y.savingRate * 100) })}</span>
+                <span className="text-xs text-accent-on-hero">
+                  {t("year.rate", { pct: Math.round(y.savingRate * 100) })}
+                </span>
               ) : null}
             </div>
             <div className="grid grid-cols-2 gap-2.5 border-t border-ink-line pt-3 text-xs text-on-ink-muted">
