@@ -22,7 +22,7 @@ import { Icon } from "./ui/Icon"
 import { PrimaryButton, cx } from "./ui/primitives"
 
 /** Tab roots sit at depth 0; everything else is pushed on top of them. */
-const TAB_ROOTS = ["/", "/transactions", "/subscriptions", "/profile"]
+const TAB_ROOTS = ["/", "/features", "/calendar", "/profile"]
 const depth = (path: string) => (TAB_ROOTS.includes(path) ? 0 : path.split("/").filter(Boolean).length)
 
 /** Screens that work without a session or before any data exists. */

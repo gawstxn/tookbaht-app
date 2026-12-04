@@ -53,9 +53,9 @@ const en: Messages = {
   tabBar: { title: "Tab bar", floating: "Floating", classic: "Classic", saved: "Tab bar: {{style}}" },
   nav: {
     home: "Home",
-    transactions: "Activity",
-    monthly: "Monthly",
-    profile: "Profile",
+    features: "Features",
+    calendar: "Calendar",
+    me: "Me",
     menu: "Main menu",
     add: "Add transaction",
   },

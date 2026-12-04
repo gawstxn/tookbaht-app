@@ -14,11 +14,11 @@ import type { Account, Subscription, Transaction } from "@/lib/types"
 import { Icon, type IconName } from "./ui/Icon"
 import { Monogram, cx } from "./ui/primitives"
 
-const TABS: { href: string; label: "home" | "transactions" | "monthly" | "profile"; icon: IconName }[] = [
+const TABS: { href: string; label: "home" | "features" | "calendar" | "me"; icon: IconName }[] = [
   { href: "/", label: "home", icon: "home" },
-  { href: "/transactions", label: "transactions", icon: "list" },
-  { href: "/subscriptions", label: "monthly", icon: "repeat" },
-  { href: "/profile", label: "profile", icon: "user" },
+  { href: "/features", label: "features", icon: "grid" },
+  { href: "/calendar", label: "calendar", icon: "calendar" },
+  { href: "/profile", label: "me", icon: "user" },
 ]
 
 export function BottomNav() {

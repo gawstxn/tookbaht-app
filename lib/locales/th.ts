@@ -50,9 +50,9 @@ const th = {
   tabBar: { title: "แถบเมนูด้านล่าง", floating: "แบบลอย", classic: "แบบเดิม", saved: "แถบเมนู: {{style}}" },
   nav: {
     home: "หน้าหลัก",
-    transactions: "รายการ",
-    monthly: "รายเดือน",
-    profile: "โปรไฟล์",
+    features: "ฟีเจอร์",
+    calendar: "ปฏิทิน",
+    me: "ฉัน",
     menu: "เมนูหลัก",
     add: "เพิ่มรายการ",
   },
