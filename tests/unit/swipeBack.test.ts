@@ -1,15 +1,26 @@
 import { describe, expect, it } from "vitest"
-import { dragIntent, shouldCommit, startsAtEdge, swipeSupported } from "@/lib/swipeBack"
+import {
+  dragIntent,
+  nextStack,
+  settleDuration,
+  shouldCommit,
+  blocksSwipe,
+  swipeSupported,
+  underOffset,
+} from "@/lib/swipeBack"
 
-describe("startsAtEdge", () => {
-  it("accepts touches near the left edge of the app column", () => {
-    expect(startsAtEdge(0, 0)).toBe(true)
-    expect(startsAtEdge(20, 0)).toBe(true)
-    expect(startsAtEdge(120, 100)).toBe(true)
+describe("blocksSwipe", () => {
+  const plain = { editable: false, optOut: false, scrollsX: false, scrollLeft: 0 }
+  it("lets ordinary content go back", () => {
+    expect(blocksSwipe([plain, plain])).toBe(false)
   })
-  it("rejects touches further in or outside the column", () => {
-    expect(startsAtEdge(60, 0)).toBe(false)
-    expect(startsAtEdge(50, 100)).toBe(false)
+  it("leaves text fields and opted-out elements alone", () => {
+    expect(blocksSwipe([{ ...plain, editable: true }, plain])).toBe(true)
+    expect(blocksSwipe([plain, { ...plain, optOut: true }])).toBe(true)
+  })
+  it("lets a sideways scroller scroll back first, then goes back from its start", () => {
+    expect(blocksSwipe([plain, { ...plain, scrollsX: true, scrollLeft: 120 }])).toBe(true)
+    expect(blocksSwipe([plain, { ...plain, scrollsX: true, scrollLeft: 0 }])).toBe(false)
   })
 })
 
@@ -20,8 +31,9 @@ describe("dragIntent", () => {
   it("treats mostly-rightward drags as a swipe", () => {
     expect(dragIntent(15, 5)).toBe("swipe")
   })
-  it("leaves vertical and leftward drags to scrolling", () => {
+  it("leaves vertical, diagonal and leftward drags to scrolling", () => {
     expect(dragIntent(5, 20)).toBe("scroll")
+    expect(dragIntent(14, 12)).toBe("scroll")
     expect(dragIntent(-15, 0)).toBe("scroll")
   })
 })
@@ -53,5 +65,42 @@ describe("swipeSupported", () => {
   })
   it("is on elsewhere", () => {
     expect(swipeSupported({ ua: "Mozilla/5.0 (Linux; Android 14)", maxTouchPoints: 5, standalone: false })).toBe(true)
+  })
+})
+
+describe("nextStack", () => {
+  it("adds screens as you go deeper", () => {
+    expect(nextStack(["/"], "/accounts", false)).toEqual(["/", "/accounts"])
+  })
+  it("drops the top when popping back to the screen before", () => {
+    expect(nextStack(["/", "/accounts", "/cashflow"], "/accounts", true)).toEqual(["/", "/accounts"])
+  })
+  it("treats a link to the screen before as a new screen", () => {
+    expect(nextStack(["/", "/accounts"], "/", false)).toEqual(["/", "/accounts", "/"])
+  })
+  it("ignores staying on the same screen", () => {
+    expect(nextStack(["/", "/accounts"], "/accounts", true)).toEqual(["/", "/accounts"])
+  })
+  it("keeps at most 50 screens", () => {
+    const long = Array.from({ length: 50 }, (_, i) => `/p${i}`)
+    expect(nextStack(long, "/next", false)).toHaveLength(50)
+  })
+})
+
+describe("underOffset", () => {
+  it("starts a third to the left and ends in place", () => {
+    expect(underOffset(0)).toBeCloseTo(-0.3)
+    expect(underOffset(0.5)).toBeCloseTo(-0.15)
+    expect(underOffset(1)).toBeCloseTo(0)
+    expect(underOffset(2)).toBeCloseTo(0)
+  })
+})
+
+describe("settleDuration", () => {
+  it("follows a fast finger, within limits", () => {
+    expect(settleDuration(200, 1)).toBe(200)
+    expect(settleDuration(400, 4)).toBe(160)
+    expect(settleDuration(400, 0.1)).toBe(300)
+    expect(settleDuration(1000, 0.5)).toBe(320)
   })
 })
