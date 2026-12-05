@@ -50,3 +50,26 @@ export function swipeSupported({
   const ios = /iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && maxTouchPoints > 1)
   return standalone || !ios
 }
+
+/**
+ * The screens behind the current one after moving to `path`: popping back to
+ * the screen before removes the top, anything else adds one (capped at 50).
+ */
+export function nextStack(stack: readonly string[], path: string, traversing: boolean): string[] {
+  if (stack.at(-1) === path) return [...stack]
+  if (traversing && stack.at(-2) === path) return stack.slice(0, -1)
+  return [...stack, path].slice(-50)
+}
+
+/** Where the screen underneath sits (fraction of the width, negative is left) at drag progress `p` (0–1). */
+export const PARALLAX = 0.3
+export function underOffset(p: number): number {
+  return -PARALLAX * (1 - Math.min(1, Math.max(0, p)))
+}
+
+/** How long (ms) the page takes to finish sliding `distance` px after the finger lifts at `speed` px/ms. */
+export function settleDuration(distance: number, speed: number): number {
+  const v = Math.abs(speed)
+  const ms = v > 0.3 ? Math.abs(distance) / v : 300
+  return Math.round(Math.min(320, Math.max(160, ms)))
+}

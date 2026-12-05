@@ -6,8 +6,9 @@ import { useTranslation } from "react-i18next"
 import { applyLang, preferredLang } from "@/lib/i18n"
 import { applyTheme, followSystemTheme, themePref } from "@/lib/theme"
 import { useAmountsHidden } from "@/lib/hideAmounts"
-import { currentBack, manualBackKind, notifyPathCommitted, rememberPath } from "@/lib/nav"
-import { dragIntent, shouldCommit, startsAtEdge, swipeSupported } from "@/lib/swipeBack"
+import { manualBackKind, notifyPathCommitted, rememberPath, trackPath } from "@/lib/nav"
+import { savePageSnapshot } from "@/lib/pageSnapshots"
+import { useSwipeBack } from "./SwipeBack"
 import { keepScreensOffline } from "@/lib/offlineScreens"
 import { allowPromptPayEdit, hasPendingReauth, takeReauth } from "@/lib/reauth"
 import { setUnlocked, writeLock } from "@/lib/appLock"
@@ -48,7 +49,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const { i18n } = useTranslation()
   const hidden = useAmountsHidden()
   const contentRef = useRef<HTMLDivElement>(null)
-  useSwipeBack(contentRef)
+  const underRef = useRef<HTMLDivElement>(null)
+  useSwipeBack(contentRef, underRef)
 
   // Pages prerender in Thai; switch to the saved/device language once in the browser.
   useEffect(() => {
@@ -162,6 +164,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="relative mx-auto min-h-dvh w-full max-w-[430px] bg-paper">
+      {/* Filled by the edge swipe with the screen it goes back to (components/SwipeBack.tsx). */}
+      <div ref={underRef} className="swipe-under" aria-hidden="true" inert hidden />
       <div ref={contentRef} className="app-content">
         <PageTransition path={pathname}>
           {/* Remount on language change or hiding amounts so memoised labels recompute. */}
@@ -173,123 +177,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <ToastHost />
     </div>
   )
-}
-
-/**
- * Swipe from the left edge to go back, on every screen with a back button
- * (those that call useGoBack). The page follows the finger; letting go past
- * a third of the width, or with a flick, slides it off and goes back (the
- * "swipe" transition in globals.css), otherwise it springs back.
- * Only transform is touched, so the drag stays on the compositor.
- */
-function useSwipeBack(ref: React.RefObject<HTMLDivElement | null>) {
-  useEffect(() => {
-    const standalone =
-      window.matchMedia("(display-mode: standalone)").matches ||
-      (navigator as { standalone?: boolean }).standalone === true
-    if (!swipeSupported({ ua: navigator.userAgent, maxTouchPoints: navigator.maxTouchPoints, standalone })) return
-
-    let startX = 0
-    let startY = 0
-    let dx = 0
-    let intent: ReturnType<typeof dragIntent> = "pending"
-    // Recent positions, for the speed when the finger lifts.
-    let lastX = 0
-    let lastT = 0
-    let speed = 0
-    let frame = 0
-
-    const el = () => ref.current
-    const paint = () => {
-      frame = 0
-      const node = el()
-      if (node) node.style.transform = `translateX(${dx}px)`
-    }
-
-    const onMove = (e: TouchEvent) => {
-      const touch = e.touches[0]
-      if (!touch) return
-      const mx = touch.clientX - startX
-      const my = touch.clientY - startY
-      if (intent === "pending") {
-        intent = dragIntent(mx, my)
-        if (intent === "scroll") return stop()
-        if (intent === "pending") return
-        const node = el()
-        if (node) node.style.transition = "none"
-      }
-      // Ours now: keep the page from scrolling under the finger.
-      if (e.cancelable) e.preventDefault()
-      dx = Math.max(0, mx)
-      const now = e.timeStamp
-      if (now > lastT) speed = speed * 0.2 + ((touch.clientX - lastX) / (now - lastT)) * 0.8
-      lastX = touch.clientX
-      lastT = now
-      if (!frame) frame = requestAnimationFrame(paint)
-    }
-
-    const onEnd = () => {
-      const node = el()
-      const wasSwipe = intent === "swipe"
-      stop()
-      if (!wasSwipe || !node) return
-      cancelAnimationFrame(frame)
-      frame = 0
-      const back = currentBack()
-      if (back && shouldCommit(dx, node.offsetWidth, speed)) {
-        node.style.transform = `translateX(${dx}px)`
-        back.go(node)
-        return
-      }
-      // Spring back.
-      node.style.transition = "transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1)"
-      node.style.transform = ""
-      const clear = () => {
-        node.style.transition = ""
-        node.removeEventListener("transitionend", clear)
-      }
-      node.addEventListener("transitionend", clear)
-    }
-
-    // The move listener can't be passive (it stops the scroll), so it is only
-    // attached for touches that start at the edge; other scrolling stays fast.
-    const stop = () => {
-      document.removeEventListener("touchmove", onMove)
-      document.removeEventListener("touchend", onEnd)
-      document.removeEventListener("touchcancel", onCancel)
-    }
-    // The system took the touch (a call, a notification): never go back on that.
-    const onCancel = () => {
-      speed = -Infinity
-      onEnd()
-    }
-
-    const onStart = (e: TouchEvent) => {
-      const node = el()
-      const touch = e.touches[0]
-      if (e.touches.length !== 1 || !touch || !node || !currentBack()) return
-      // Not while a sheet or the lock screen is up, or a transition is running.
-      const root = document.documentElement
-      if (document.querySelector('[aria-modal="true"]') || "locked" in root.dataset || manualBackKind()) return
-      if (!startsAtEdge(touch.clientX, node.getBoundingClientRect().left)) return
-      startX = lastX = touch.clientX
-      startY = touch.clientY
-      lastT = e.timeStamp
-      dx = 0
-      speed = 0
-      intent = "pending"
-      document.addEventListener("touchmove", onMove, { passive: false })
-      document.addEventListener("touchend", onEnd)
-      document.addEventListener("touchcancel", onCancel)
-    }
-
-    document.addEventListener("touchstart", onStart, { passive: true })
-    return () => {
-      document.removeEventListener("touchstart", onStart)
-      stop()
-      cancelAnimationFrame(frame)
-    }
-  }, [ref])
 }
 
 /**
@@ -305,6 +192,7 @@ function PageTransition({ path, children }: { path: string; children: React.Reac
     const from = prev.current
     prev.current = path
     rememberPath(path)
+    trackPath(path)
     if (from === path) return
     const [a, b] = [depth(from), depth(path)]
     // A history pop (goBack) runs its own whole-page transition, styled as "pop" (or "swipe").
@@ -316,9 +204,26 @@ function PageTransition({ path, children }: { path: string; children: React.Reac
   }, [path])
   return (
     <ViewTransition key={path} enter="page" exit="page" default="none">
-      {/* Opaque and full-height, so the outgoing page never shows through the incoming one. */}
-      <div className="min-h-dvh bg-paper">{children}</div>
+      <Page path={path}>{children}</Page>
     </ViewTransition>
+  )
+}
+
+/** One screen. As it goes away, a copy is kept for the edge swipe to show underneath (lib/pageSnapshots). */
+function Page({ path, children }: { path: string; children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null)
+  // Layout cleanup runs before React removes the DOM, so the copy still has the content.
+  useLayoutEffect(() => {
+    const el = ref.current
+    return () => {
+      if (el) savePageSnapshot(path, el)
+    }
+  }, [path])
+  // Opaque and full-height, so the outgoing page never shows through the incoming one.
+  return (
+    <div ref={ref} className="min-h-dvh bg-paper">
+      {children}
+    </div>
   )
 }
 

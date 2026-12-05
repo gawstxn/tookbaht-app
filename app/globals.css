@@ -66,10 +66,18 @@
   --shadow-glass: 0 8px 28px rgba(28, 30, 27, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
+/* Edge swipe back: dim over the screen underneath, shadow along the dragged page. */
+:root {
+  --swipe-dim: rgba(28, 30, 27, 0.1);
+  --swipe-shadow: rgba(28, 30, 27, 0.12);
+}
+
 /* Dark theme: same roles, night palette. ink-2/ink-3/ink-line/on-ink-* stay
    as they are — they only appear inside hero cards, which stay dark. */
 :root[data-theme="dark"] {
   color-scheme: dark;
+  --swipe-dim: rgba(0, 0, 0, 0.45);
+  --swipe-shadow: rgba(0, 0, 0, 0.35);
   --color-paper: #121412;
   --color-card: #1b1d1a;
   --color-line: #2b2e28;
@@ -406,6 +414,56 @@ body,
 }
 :root[data-nav="pop"]::view-transition-new(root) {
   animation: 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both vt-from-left;
+}
+/* Edge swipe back, while dragging (components/SwipeBack.tsx): the screen it goes
+   back to sits underneath (a copy), dimmed, with a soft shadow along the page edge.
+   The layer is viewport-sized and transformed, so fixed bars in the copy (the tab
+   bar) stay at the bottom of the screen. */
+.swipe-under {
+  position: fixed;
+  inset: 0;
+  margin-inline: auto;
+  max-width: 430px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.swipe-under[hidden] {
+  display: none;
+}
+.swipe-under-page {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--color-paper);
+  will-change: transform;
+}
+.swipe-under-scroll {
+  position: absolute;
+  inset-inline: 0;
+}
+/* No live blur on a moving layer. */
+.swipe-under .tabbar-glass {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: var(--color-card);
+}
+.swipe-under-dim {
+  position: absolute;
+  inset: 0;
+  background: var(--swipe-dim);
+  will-change: opacity;
+}
+.swipe-shadow {
+  position: absolute;
+  inset-block: 0;
+  left: -14px;
+  width: 14px;
+  background: linear-gradient(to left, var(--swipe-shadow), transparent);
+  will-change: transform, opacity;
+}
+/* The page being dragged paints over the layer underneath. */
+.app-content {
+  position: relative;
 }
 /* Edge swipe back (useSwipeBack in AppShell): the dragged page is its own
    snapshot ("swipe-page") that carries on off to the right from where the

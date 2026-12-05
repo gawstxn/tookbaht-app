@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest"
-import { dragIntent, shouldCommit, startsAtEdge, swipeSupported } from "@/lib/swipeBack"
+import {
+  dragIntent,
+  nextStack,
+  settleDuration,
+  shouldCommit,
+  startsAtEdge,
+  swipeSupported,
+  underOffset,
+} from "@/lib/swipeBack"
 
 describe("startsAtEdge", () => {
   it("accepts touches near the left edge of the app column", () => {
@@ -53,5 +61,42 @@ describe("swipeSupported", () => {
   })
   it("is on elsewhere", () => {
     expect(swipeSupported({ ua: "Mozilla/5.0 (Linux; Android 14)", maxTouchPoints: 5, standalone: false })).toBe(true)
+  })
+})
+
+describe("nextStack", () => {
+  it("adds screens as you go deeper", () => {
+    expect(nextStack(["/"], "/accounts", false)).toEqual(["/", "/accounts"])
+  })
+  it("drops the top when popping back to the screen before", () => {
+    expect(nextStack(["/", "/accounts", "/cashflow"], "/accounts", true)).toEqual(["/", "/accounts"])
+  })
+  it("treats a link to the screen before as a new screen", () => {
+    expect(nextStack(["/", "/accounts"], "/", false)).toEqual(["/", "/accounts", "/"])
+  })
+  it("ignores staying on the same screen", () => {
+    expect(nextStack(["/", "/accounts"], "/accounts", true)).toEqual(["/", "/accounts"])
+  })
+  it("keeps at most 50 screens", () => {
+    const long = Array.from({ length: 50 }, (_, i) => `/p${i}`)
+    expect(nextStack(long, "/next", false)).toHaveLength(50)
+  })
+})
+
+describe("underOffset", () => {
+  it("starts a third to the left and ends in place", () => {
+    expect(underOffset(0)).toBeCloseTo(-0.3)
+    expect(underOffset(0.5)).toBeCloseTo(-0.15)
+    expect(underOffset(1)).toBeCloseTo(0)
+    expect(underOffset(2)).toBeCloseTo(0)
+  })
+})
+
+describe("settleDuration", () => {
+  it("follows a fast finger, within limits", () => {
+    expect(settleDuration(200, 1)).toBe(200)
+    expect(settleDuration(400, 4)).toBe(160)
+    expect(settleDuration(400, 0.1)).toBe(300)
+    expect(settleDuration(1000, 0.5)).toBe(320)
   })
 })
