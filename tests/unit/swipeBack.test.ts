@@ -4,20 +4,23 @@ import {
   nextStack,
   settleDuration,
   shouldCommit,
-  startsAtEdge,
+  blocksSwipe,
   swipeSupported,
   underOffset,
 } from "@/lib/swipeBack"
 
-describe("startsAtEdge", () => {
-  it("accepts touches near the left edge of the app column", () => {
-    expect(startsAtEdge(0, 0)).toBe(true)
-    expect(startsAtEdge(20, 0)).toBe(true)
-    expect(startsAtEdge(120, 100)).toBe(true)
+describe("blocksSwipe", () => {
+  const plain = { editable: false, optOut: false, scrollsX: false, scrollLeft: 0 }
+  it("lets ordinary content go back", () => {
+    expect(blocksSwipe([plain, plain])).toBe(false)
   })
-  it("rejects touches further in or outside the column", () => {
-    expect(startsAtEdge(60, 0)).toBe(false)
-    expect(startsAtEdge(50, 100)).toBe(false)
+  it("leaves text fields and opted-out elements alone", () => {
+    expect(blocksSwipe([{ ...plain, editable: true }, plain])).toBe(true)
+    expect(blocksSwipe([plain, { ...plain, optOut: true }])).toBe(true)
+  })
+  it("lets a sideways scroller scroll back first, then goes back from its start", () => {
+    expect(blocksSwipe([plain, { ...plain, scrollsX: true, scrollLeft: 120 }])).toBe(true)
+    expect(blocksSwipe([plain, { ...plain, scrollsX: true, scrollLeft: 0 }])).toBe(false)
   })
 })
 
@@ -28,8 +31,9 @@ describe("dragIntent", () => {
   it("treats mostly-rightward drags as a swipe", () => {
     expect(dragIntent(15, 5)).toBe("swipe")
   })
-  it("leaves vertical and leftward drags to scrolling", () => {
+  it("leaves vertical, diagonal and leftward drags to scrolling", () => {
     expect(dragIntent(5, 20)).toBe("scroll")
+    expect(dragIntent(14, 12)).toBe("scroll")
     expect(dragIntent(-15, 0)).toBe("scroll")
   })
 })

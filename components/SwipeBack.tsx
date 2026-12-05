@@ -3,13 +3,39 @@
 import { useEffect } from "react"
 import { currentBack, manualBackKind, previousPath } from "@/lib/nav"
 import { pageSnapshot, type PageSnapshot } from "@/lib/pageSnapshots"
-import { dragIntent, settleDuration, shouldCommit, startsAtEdge, swipeSupported, underOffset } from "@/lib/swipeBack"
+import {
+  blocksSwipe,
+  dragIntent,
+  settleDuration,
+  shouldCommit,
+  swipeSupported,
+  underOffset,
+  type TouchedElement,
+} from "@/lib/swipeBack"
 
 const EASE = "cubic-bezier(0.2, 0.8, 0.2, 1)"
 
+/** The touched element and its ancestors up to (not including) `page`, as blocksSwipe reads them. */
+function touchedPath(target: EventTarget | null, page: HTMLElement): TouchedElement[] {
+  const path: TouchedElement[] = []
+  for (let el = target instanceof Element ? target : null; el && el !== page; el = el.parentElement) {
+    const html = el as HTMLElement
+    const overflowX = getComputedStyle(el).overflowX
+    path.push({
+      editable: el.matches("input, textarea, [contenteditable]:not([contenteditable='false'])"),
+      optOut: html.dataset?.noSwipeBack !== undefined,
+      scrollsX: (overflowX === "auto" || overflowX === "scroll") && el.scrollWidth > el.clientWidth + 1,
+      scrollLeft: el.scrollLeft,
+    })
+  }
+  return path
+}
+
 /**
- * Swipe from the left edge to go back, like iOS, on every screen with a back
- * button (those that call useGoBack). The page follows the finger over a copy
+ * Swipe right anywhere on a screen to go back, like iOS, on every screen with
+ * a back button (those that call useGoBack). Text fields keep their drags, a
+ * sideways scroller (chip rows) scrolls back to its start first, and anything
+ * marked data-no-swipe-back is left alone. The page follows the finger over a copy
  * of the screen it goes back to (lib/pageSnapshots), which slides in from a
  * third to the left and brightens, with a soft shadow along the page's edge.
  * Letting go past a third of the width, or with a flick, slides the page off
@@ -195,7 +221,8 @@ export function useSwipeBack(
     }
 
     // The move listener can't be passive (it stops the scroll), so it is only
-    // attached for touches that start at the edge; other scrolling stays fast.
+    // attached while a touch could still become a swipe, and dropped as soon as
+    // the drag turns out to be a scroll.
     const stop = () => {
       document.removeEventListener("touchmove", onMove)
       document.removeEventListener("touchend", onEnd)
@@ -209,7 +236,7 @@ export function useSwipeBack(
       // Not while a sheet or the lock screen is up, or a transition is running.
       const root = document.documentElement
       if (document.querySelector('[aria-modal="true"]') || "locked" in root.dataset || manualBackKind()) return
-      if (!startsAtEdge(touch.clientX, node.getBoundingClientRect().left)) return
+      if (blocksSwipe(touchedPath(e.target, node))) return
       startX = lastX = touch.clientX
       startY = touch.clientY
       lastT = e.timeStamp

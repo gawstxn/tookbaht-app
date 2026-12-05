@@ -164,7 +164,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="relative mx-auto min-h-dvh w-full max-w-[430px] bg-paper">
-      {/* Filled by the edge swipe with the screen it goes back to (components/SwipeBack.tsx). */}
+      {/* Filled by the swipe back with the screen it goes back to (components/SwipeBack.tsx). */}
       <div ref={underRef} className="swipe-under" aria-hidden="true" inert hidden />
       <div ref={contentRef} className="app-content">
         <PageTransition path={pathname}>
@@ -209,7 +209,7 @@ function PageTransition({ path, children }: { path: string; children: React.Reac
   )
 }
 
-/** One screen. As it goes away, a copy is kept for the edge swipe to show underneath (lib/pageSnapshots). */
+/** One screen. As it goes away, a copy is kept for the swipe back to show underneath (lib/pageSnapshots). */
 function Page({ path, children }: { path: string; children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null)
   // Layout cleanup runs before React removes the DOM, so the copy still has the content.

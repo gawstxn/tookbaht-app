@@ -1166,7 +1166,7 @@ const en: Messages = {
   whatsNew: {
     swipeBack: {
       title: "Swipe to go back",
-      body: "On any screen with a back button, swipe in from the left edge to go back",
+      body: "On any screen with a back button, swipe right anywhere to go back",
     },
     newfeat: { title: "Tookbaht is now Newfeat", body: "A new logo and colour. All your data is still here." },
     tabs: { title: "New tabs and Home shortcuts", body: "Every feature is on the Features tab; pin up to 8 to Home" },

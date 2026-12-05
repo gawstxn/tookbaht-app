@@ -66,7 +66,7 @@
   --shadow-glass: 0 8px 28px rgba(28, 30, 27, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
-/* Edge swipe back: dim over the screen underneath, shadow along the dragged page. */
+/* Swipe back: dim over the screen underneath, shadow along the dragged page. */
 :root {
   --swipe-dim: rgba(28, 30, 27, 0.1);
   --swipe-shadow: rgba(28, 30, 27, 0.12);
@@ -415,7 +415,7 @@ body,
 :root[data-nav="pop"]::view-transition-new(root) {
   animation: 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both vt-from-left;
 }
-/* Edge swipe back, while dragging (components/SwipeBack.tsx): the screen it goes
+/* Swipe back, while dragging (components/SwipeBack.tsx): the screen it goes
    back to sits underneath (a copy), dimmed, with a soft shadow along the page edge.
    The layer is viewport-sized and transformed, so fixed bars in the copy (the tab
    bar) stay at the bottom of the screen. */
@@ -465,7 +465,7 @@ body,
 .app-content {
   position: relative;
 }
-/* Edge swipe back (useSwipeBack in AppShell): the dragged page is its own
+/* Swipe back without a copy underneath (useSwipeBack in components/SwipeBack.tsx): the dragged page is its own
    snapshot ("swipe-page") that carries on off to the right from where the
    finger let go, over the previous screen sliding into place. */
 :root[data-nav="swipe"]::view-transition-group(root) {

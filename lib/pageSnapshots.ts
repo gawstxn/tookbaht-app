@@ -2,7 +2,7 @@
 
 /*
  * Copies of screens as they were when left (PageTransition saves one each
- * time a screen goes away), so the edge swipe can show the screen it goes
+ * time a screen goes away), so the swipe back can show the screen it goes
  * back to underneath the page, as iOS does. Plain DOM copies: styles and
  * colours still apply (theme included), nothing in them runs.
  */

@@ -54,7 +54,7 @@ export function notifyPathCommitted() {
   committed = null
 }
 
-/** Which of goBack's own transitions is running ("swipe" after an edge swipe); PageTransition styles it. */
+/** Which of goBack's own transitions is running ("swipe" after a swipe back); PageTransition styles it. */
 export function manualBackKind() {
   return manualBack
 }
@@ -70,14 +70,14 @@ type BackOptions = {
 type Back = { go: (opts?: BackOptions) => void }
 let current: Back | null = null
 
-/** The back action of the screen on show, if it has a back button (for the edge swipe). */
+/** The back action of the screen on show, if it has a back button (for the swipe back). */
 export function currentBack(): Back | null {
   return current
 }
 
 /**
  * Back one step with the slide-back animation; `fallback` when there is no history (opened from a link).
- * A screen that calls this also goes back with an edge swipe (useSwipeBack in components/SwipeBack.tsx).
+ * A screen that calls this also goes back with a swipe right (useSwipeBack in components/SwipeBack.tsx).
  */
 export function useGoBack(fallback: string) {
   const router = useRouter()
